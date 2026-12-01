@@ -7,7 +7,7 @@ from typing import Any
 
 from sticker_convert.utils.translate import get_translator
 
-I = get_translator()  # noqa: E741
+I = get_translator()
 
 
 class JsonManager:

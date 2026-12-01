@@ -12,7 +12,7 @@ from tests.common import COMPRESSION_DICT, PYTHON_EXE, SAMPLE_DIR, SIGNAL_PASSWO
 os.chdir(Path(__file__).resolve().parent)
 sys.path.append("../src")
 
-from sticker_convert.utils.media.codec_info import CodecInfo  # noqa: E402
+from sticker_convert.utils.media.codec_info import CodecInfo
 
 TEST_UPLOAD = os.environ.get("TEST_UPLOAD")
 

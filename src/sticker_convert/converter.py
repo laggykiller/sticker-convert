@@ -22,7 +22,7 @@ from sticker_convert.utils.media.ebml_duration_spoof import spoof_duration
 from sticker_convert.utils.media.format_verify import FormatVerify
 from sticker_convert.utils.translate import get_translator
 
-I = get_translator()  # noqa: E741
+I = get_translator()
 
 if TYPE_CHECKING:
     from av.video.frame import VideoFrame
@@ -485,10 +485,9 @@ class StickerConvert:
         else:
             codec = "mp3"
 
-        with (
-            av.open(in_f, mode="r") as in_container,
-            av.open(out_f, mode="w") as out_container,
-        ):
+        with av.open(in_f, mode="r") as in_container, av.open(
+            out_f, mode="w"
+        ) as out_container:
             if len(in_container.streams.audio) == 0:
                 return False
             in_stream = in_container.streams.audio[0]

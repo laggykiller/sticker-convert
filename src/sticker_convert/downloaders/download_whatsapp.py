@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 import zipfile
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from sticker_convert.auth.auth_whatsapp import SWB
 from sticker_convert.definitions import CONFIG_DIR
@@ -41,7 +41,7 @@ class DownloadWhatsapp(DownloadBase):
         logged_in = False
         prompt_showing = False
         count = 0
-        sticker_name_dict: Dict[str, str] = {}
+        sticker_name_dict: dict[str, str] = {}
         for r in swb.run(cmds):
             if logged_in is True:
                 if prompt_showing is False:

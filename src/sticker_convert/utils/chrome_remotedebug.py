@@ -19,7 +19,7 @@ from PIL import Image
 
 from sticker_convert.utils.translate import get_translator
 
-I = get_translator()  # noqa: E741
+I = get_translator()
 
 # References
 # https://github.com/yeongbin-jo/python-chromedriver-autoinstaller/blob/master/chromedriver_autoinstaller/utils.py
