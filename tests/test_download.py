@@ -428,6 +428,20 @@ def test_download_kakao_animated_gif_share_link(tmp_path: LocalPath) -> None:
     )
 
 
+def test_download_kakao_animated_gif_sound_store_link(tmp_path: LocalPath) -> None:
+    _run_sticker_convert(
+        tmp_path=tmp_path,
+        source="kakao",
+        url="https://e.kakao.com/t/hngpics-sound-emoticon",
+        expected_file_count=48,
+        expected_file_formats=[".webp", ".mp3"],
+        with_title=True,
+        with_author=True,
+        with_emoji=False,
+        file_count_start=1,
+    )
+
+
 @pytest.mark.skipif(not TEST_DOWNLOAD, reason="TEST_DOWNLOAD not set")
 def test_download_kakao_mini_share_link(tmp_path: LocalPath) -> None:
     _run_sticker_convert(

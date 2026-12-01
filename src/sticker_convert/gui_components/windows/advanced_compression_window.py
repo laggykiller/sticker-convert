@@ -219,7 +219,7 @@ class AdvancedCompressionWindow(BaseWindow):
 
         self.format_help_btn = self.add_help_btn(self.gui.help["comp"]["format"])
         self.format_lbl = Label(self.frame_advcomp, text=I("File format"))
-        self.img_format_lbl = Label(self.frame_advcomp, text="Img:")
+        self.img_format_lbl = Label(self.frame_advcomp, text=I("Img:"))
         self.img_format_entry = Entry(
             self.frame_advcomp, textvariable=self.gui.img_format_var, width=8
         )
@@ -229,6 +229,15 @@ class AdvancedCompressionWindow(BaseWindow):
             self.frame_advcomp, textvariable=self.gui.vid_format_var, width=8
         )
         self.vid_format_entry.bind("<Button-3><ButtonRelease-3>", RightClicker)
+
+        self.aud_format_help_btn = self.add_help_btn(
+            self.gui.help["comp"]["aud_format"]
+        )
+        self.aud_format_lbl = Label(self.frame_advcomp, text=I("Audio format"))
+        self.aud_format_entry = Entry(
+            self.frame_advcomp, textvariable=self.gui.aud_format_var, width=8
+        )
+        self.aud_format_entry.bind("<Button-3><ButtonRelease-3>", RightClicker)
 
         self.power_help_btn1 = self.add_help_btn(self.gui.help["comp"]["fps_power"])
         self.power_lbl1 = Label(self.frame_advcomp, text=I("Power (Importance)"))
@@ -244,8 +253,8 @@ class AdvancedCompressionWindow(BaseWindow):
         self.res_power_entry.bind("<Button-3><ButtonRelease-3>", RightClicker)
 
         self.power_help_btn2 = self.add_help_btn(self.gui.help["comp"]["fps_power"])
-        self.power_lbl2 = Label(self.frame_advcomp, text="Power (Importance)")
-        self.quality_power_lbl = Label(self.frame_advcomp, text="Quality:")
+        self.power_lbl2 = Label(self.frame_advcomp, text=I("Power (Importance)"))
+        self.quality_power_lbl = Label(self.frame_advcomp, text=I("Quality:"))
         self.quality_power_entry = Entry(
             self.frame_advcomp, textvariable=self.gui.quality_power_var, width=8
         )
@@ -420,6 +429,10 @@ class AdvancedCompressionWindow(BaseWindow):
         self.img_format_entry.grid(column=3, row=r, sticky="nes", padx=3, pady=3)
         self.vid_format_lbl.grid(column=4, row=r, sticky="w", padx=3, pady=3)
         self.vid_format_entry.grid(column=5, row=r, sticky="w", padx=3, pady=3)
+        r += 1
+        self.aud_format_help_btn.grid(column=0, row=r, sticky="w", padx=3, pady=3)
+        self.aud_format_lbl.grid(column=1, row=r, sticky="w", padx=3, pady=3)
+        self.aud_format_entry.grid(column=5, row=r, sticky="nes", padx=3, pady=3)
         r += 1
         self.power_help_btn1.grid(column=0, row=r, sticky="w", padx=3, pady=3)
         self.power_lbl1.grid(column=1, row=r, sticky="w", padx=3, pady=3)
@@ -626,6 +639,7 @@ class AdvancedCompressionWindow(BaseWindow):
 
         self.img_format_entry.config(state=state)
         self.vid_format_entry.config(state=state)
+        self.aud_format_entry.config(state=state)
 
     def cb_disable_fake_vid(self, *_: Any) -> None:
         if self.gui.comp_preset_var.get() == "auto":

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-12 14:31+0800\n"
+"POT-Creation-Date: 2026-12-01 13:30+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,19 +15,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: pygettext.py 1.5\n"
 
-#: src/sticker_convert/converter.py:130
+#: src/sticker_convert/converter.py:132
 #, python-brace-format
 msgid "[I] Start compressing {} -> {}"
 msgstr "[I] {} -> {} の圧縮を開始します"
 
-#: src/sticker_convert/converter.py:132
+#: src/sticker_convert/converter.py:134
 #, python-brace-format
 msgid "[S] Compatible file found, skip compress and just copy {} -> {}"
 msgstr ""
 "[S] 互換性のあるファイルが見つかりました。圧縮をスキップして、{} -> {} をコ"
 "ピーしてください。"
 
-#: src/sticker_convert/converter.py:135
+#: src/sticker_convert/converter.py:137
 #, python-brace-format
 msgid ""
 "[C] Compressing {} -> {} res={}x{}, quality={}, fps={}, color={} (step {}-{}-"
@@ -36,19 +36,29 @@ msgstr ""
 "[C] {} -> {} を圧縮中 res={}x{}、quality={}、fps={}、color={} (ステップ {}-"
 "{}-{})"
 
-#: src/sticker_convert/converter.py:138
+#: src/sticker_convert/converter.py:140
 #, python-brace-format
 msgid "[{}] Compressed {} -> {} but size {} {} limit {}, recompressing"
 msgstr ""
 "[{}] {} -> {} を圧縮しましたが、サイズ {} {} が制限されています {}、再圧縮し"
 "ます"
 
-#: src/sticker_convert/converter.py:140
+#: src/sticker_convert/converter.py:142
 #, python-brace-format
 msgid "[S] Successful compression {} -> {} size {} (step {})"
 msgstr "[S] 圧縮成功 {} -> {} サイズ {} (ステップ {})"
 
-#: src/sticker_convert/converter.py:142
+#: src/sticker_convert/converter.py:143
+#, python-brace-format
+msgid "[I] Successful audio conversion {} -> {}"
+msgstr "[I] 音声変換成功 {} -> {}"
+
+#: src/sticker_convert/converter.py:144
+#, python-brace-format
+msgid "[I] Successful audio extraction {} -> {}"
+msgstr "[I] 音声抽出成功 {} -> {}"
+
+#: src/sticker_convert/converter.py:146
 #, python-brace-format
 msgid ""
 "[F] Failed Compression {} -> {}, cannot get below limit {} with lowest "
@@ -57,27 +67,27 @@ msgstr ""
 "[F] 圧縮に失敗しました {} -> {}。現在の設定では最低品質で制限値 {} を下回るこ"
 "とはできません (最適なサイズ: {})"
 
-#: src/sticker_convert/converter.py:146
+#: src/sticker_convert/converter.py:150
 #, python-brace-format
 msgid "[W] {} does not support RGBA, defaulted to fastoctree quantization"
 msgstr ""
 "[W] {} は RGBA をサポートせず、デフォルトで fastoctree 色の量子化が使用されま"
 "す"
 
-#: src/sticker_convert/converter.py:148
+#: src/sticker_convert/converter.py:152
 msgid "[W] Importing SVG takes long time"
 msgstr "[W] SVGのインポートに時間がかかる"
 
-#: src/sticker_convert/converter.py:547
+#: src/sticker_convert/converter.py:629
 msgid "[F] Chrome/Chromium required for importing animated svg"
 msgstr "[F] SVGアニメーションのインポートにはChrome/Chromiumが必要です"
 
-#: src/sticker_convert/converter.py:1028
+#: src/sticker_convert/converter.py:1110
 #, python-brace-format
 msgid "Invalid format {}"
 msgstr "無効なフォーマット{}"
 
-#: src/sticker_convert/cli.py:28 src/sticker_convert/gui.py:40
+#: src/sticker_convert/cli.py:30 src/sticker_convert/gui.py:43
 #, python-brace-format
 msgid ""
 "sticker-convert is Free and Opensource software by laggykiller\n"
@@ -91,64 +101,64 @@ msgstr ""
 "このプログラムからダウンロードしたスタンプを販売することは違法であり、不道徳"
 "です。"
 
-#: src/sticker_convert/cli.py:46
+#: src/sticker_convert/cli.py:48
 msgid "CLI for sticker-convert"
 msgstr "sticker-convertのCLI"
 
-#: src/sticker_convert/cli.py:77
+#: src/sticker_convert/cli.py:79
 msgid "Input options"
 msgstr "輸入オプション"
 
-#: src/sticker_convert/cli.py:90
+#: src/sticker_convert/cli.py:93
 #: src/sticker_convert/gui_components/frames/output_frame.py:22
 msgid "Output options"
 msgstr "輸出オプション"
 
-#: src/sticker_convert/cli.py:104 src/sticker_convert/gui.py:229
+#: src/sticker_convert/cli.py:107 src/sticker_convert/gui.py:233
 msgid "Compression options"
 msgstr "圧縮オプション"
 
-#: src/sticker_convert/cli.py:181
+#: src/sticker_convert/cli.py:185
 msgid "Credentials options"
 msgstr "認証情報オプション"
 
-#: src/sticker_convert/cli.py:217
+#: src/sticker_convert/cli.py:221
 #, python-brace-format
 msgid "Error: Cannot load custom presets from {}"
 msgstr "エラー: {}からカスタムプリセットを読み込めません"
 
-#: src/sticker_convert/cli.py:266
+#: src/sticker_convert/cli.py:272
 #, python-brace-format
 msgid "Detected URL input source: {}"
 msgstr "検出された URL 入力ソース: {}"
 
-#: src/sticker_convert/cli.py:269
+#: src/sticker_convert/cli.py:275
 #, python-brace-format
 msgid "Error: Unrecognied URL input source for url: {}"
 msgstr "エラー: URL入力ソースが認識されません: {}"
 
-#: src/sticker_convert/cli.py:347
+#: src/sticker_convert/cli.py:357
 #, python-brace-format
 msgid "Auto compression option set to {}"
 msgstr "自動圧縮オプションを {} に設定"
 
-#: src/sticker_convert/cli.py:356
+#: src/sticker_convert/cli.py:366
 msgid " Reason: Export to local directory only"
 msgstr "　理由: ローカルディレクトリのみにエクスポートする"
 
-#: src/sticker_convert/cli.py:479 src/sticker_convert/gui.py:298
+#: src/sticker_convert/cli.py:494 src/sticker_convert/gui.py:302
 msgid "Warning: creds.json content is corrupted"
 msgstr "警告: creds.json コンテンツが破損しています"
 
-#: src/sticker_convert/cli.py:485
+#: src/sticker_convert/cli.py:500
 msgid "Loaded credentials from creds.json"
 msgstr "creds.jsonからロードされた認証情報"
 
-#: src/sticker_convert/cli.py:623
+#: src/sticker_convert/cli.py:638
 msgid "Saved credentials to creds.json"
 msgstr "認証情報を creds.json に保存しました"
 
-#: src/sticker_convert/gui.py:48
+#: src/sticker_convert/gui.py:51
 #, python-brace-format
 msgid ""
 "NOTICE: If buttons are not responsive, try to press\n"
@@ -162,52 +172,52 @@ msgstr ""
 "(これは、macOS 14 Python <=3.11.6 に固有の tkinter のバグです)\n"
 "({mac14_tk_bug_url})"
 
-#: src/sticker_convert/gui.py:99
+#: src/sticker_convert/gui.py:102
 msgid "Job is running, really quit?"
 msgstr "ジョブは実行中ですが、本当に終了しますか?"
 
-#: src/sticker_convert/gui.py:104
+#: src/sticker_convert/gui.py:107
 msgid "Quitting, please wait..."
 msgstr "終了します、お待ちください..."
 
-#: src/sticker_convert/gui.py:226
+#: src/sticker_convert/gui.py:230
 msgid "Input"
 msgstr "入力"
 
-#: src/sticker_convert/gui.py:232
+#: src/sticker_convert/gui.py:236
 msgid "Output"
 msgstr "出力"
 
-#: src/sticker_convert/gui.py:235
+#: src/sticker_convert/gui.py:239
 msgid "Credentials"
 msgstr "認証データ"
 
-#: src/sticker_convert/gui.py:238
+#: src/sticker_convert/gui.py:242
 msgid "Config"
 msgstr "設定"
 
-#: src/sticker_convert/gui.py:241
+#: src/sticker_convert/gui.py:245
 msgid "Progress"
 msgstr "進展"
 
-#: src/sticker_convert/gui.py:288
+#: src/sticker_convert/gui.py:292
 msgid "Warning: config.json content is corrupted"
 msgstr "警告: config.json コンテンツが破損しています"
 
-#: src/sticker_convert/gui.py:487
+#: src/sticker_convert/gui.py:491
 msgid "Cancel"
 msgstr "取り消し"
 
-#: src/sticker_convert/gui.py:608
+#: src/sticker_convert/gui.py:613
 #: src/sticker_convert/gui_components/frames/control_frame.py:19
 msgid "Start"
 msgstr "開始"
 
-#: src/sticker_convert/gui.py:685
+#: src/sticker_convert/gui.py:690
 msgid "Invalid URL: "
 msgstr "URL無効："
 
-#: src/sticker_convert/gui.py:691
+#: src/sticker_convert/gui.py:696
 msgid "Detected URL: "
 msgstr "URL検出："
 
@@ -488,6 +498,7 @@ msgid "Maximum file size (bytes)"
 msgstr "最大ファイルサイズ（バイト）"
 
 #: src/sticker_convert/gui_components/windows/advanced_compression_window.py:200
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:222
 msgid "Img:"
 msgstr "画像"
 
@@ -500,67 +511,76 @@ msgstr "動画："
 msgid "File format"
 msgstr "ファイル形式"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:234
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:236
+msgid "Audio format"
+msgstr "音声フォーマット"
+
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:243
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:256
 msgid "Power (Importance)"
 msgstr "冪指数（重要性）"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:235
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:244
 msgid "FPS:"
 msgstr "FPS:"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:240
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:249
 msgid "Res:"
 msgstr "解像度:"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:253
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:257
+msgid "Quality:"
+msgstr "質量："
+
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:262
 msgid "Color:"
 msgstr "色："
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:262
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:271
 msgid "Padding"
 msgstr "パディング"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:263
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:272
 msgid "0-100%"
 msgstr "0-100%"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:271
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:280
 msgid "Convert (faking) image to video"
 msgstr "画像をビデオに変換 (偽装)"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:282
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:291
 msgid "Background color"
 msgstr "背景色"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:288
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:297
 msgid "Set"
 msgstr "設定する"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:296
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:305
 msgid "Scale filter"
 msgstr "リサンプリングフィルター"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:313
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:322
 msgid "Quantize method"
 msgstr "色の量子化方式"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:330
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:339
 msgid "Chromium/Chrome directory"
 msgstr "Chromium/Chrome ディレクトリ"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:338
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:347
 msgid "Custom cache directory"
 msgstr "カスタムキャッシュディレクトリ"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:347
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:356
 msgid "Default emoji"
 msgstr "デフォルトの絵文字"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:493
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:506
 msgid "Category"
 msgstr "カテゴリ"
 
-#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:510
+#: src/sticker_convert/gui_components/windows/advanced_compression_window.py:523
 msgid "Search"
 msgstr "検索"
 
@@ -692,121 +712,121 @@ msgstr "認証データを取得する"
 msgid "Choose"
 msgstr "選ぶ"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:21
+#: src/sticker_convert/uploaders/upload_mastodon.py:22
 msgid "Error: Cannot get authenticity_token, upload to Mastodon failed"
 msgstr ""
 "エラー：authenticity_tokenを獲得できません、Mastodonへのアプロードは失敗しま"
 "した"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:43
+#: src/sticker_convert/uploaders/upload_mastodon.py:44
 msgid "Note: mastodon_cookies required for uploading to Mastodon"
 msgstr "注意：Mastodonへアプロードの際にはmastodon_cookiesが必要です"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:46
+#: src/sticker_convert/uploaders/upload_mastodon.py:47
 msgid "Note: mastodon_url required for uploading to Mastodon"
 msgstr "注意：Mastodonへアプロードの際にはmastodon_urlが必要です"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:59
+#: src/sticker_convert/uploaders/upload_mastodon.py:60
 msgid "Note: Invalid mastodon_cookies, upload to Mastodon failed"
 msgstr "注意：mastodon_cookiesは無効です、Mastodonへのアプロードは失敗しました"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:93
+#: src/sticker_convert/uploaders/upload_mastodon.py:94
 #, python-brace-format
 msgid "Failed to upload {} to Mastodon as not png or gif"
 msgstr "{} はpng/gifじゃないです、Mastodonへアプロードできません"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:115
+#: src/sticker_convert/uploaders/upload_mastodon.py:118
 #, python-brace-format
 msgid "{} name invalid"
 msgstr "{} 名前は無効です"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:118
+#: src/sticker_convert/uploaders/upload_mastodon.py:121
 #, python-brace-format
 msgid "{} already uploaded"
 msgstr "{} はもうアプロードされました"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:122
+#: src/sticker_convert/uploaders/upload_mastodon.py:125
 #, python-brace-format
 msgid "Failed to upload {} to Mastodon: {}"
 msgstr "{} をMastodonへアプロードできません： {}"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:146
+#: src/sticker_convert/uploaders/upload_mastodon.py:149
 #, python-brace-format
 msgid "Failed to assign category {} to {}: Cannot search for emoji"
 msgstr "カテゴリ {} を {} に割り当てられませんでした: 絵文字を検索できません"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:155
+#: src/sticker_convert/uploaders/upload_mastodon.py:158
 #, python-brace-format
 msgid "Failed to assign category {} to {}: Cannot find row"
 msgstr "カテゴリ {} を {} に割り当てられませんでした: rowが見つかりません"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:167
+#: src/sticker_convert/uploaders/upload_mastodon.py:170
 #, python-brace-format
 msgid "Failed to assign category {} to {}: Cannot find input"
 msgstr "カテゴリ {} を {} に割り当てられませんでした: inputが見つかりません"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:176
+#: src/sticker_convert/uploaders/upload_mastodon.py:179
 #, python-brace-format
 msgid "Failed to assign category {} to {}: Cannot find custom_emoji_id"
 msgstr ""
 "カテゴリ {} を {} に割り当てられませんでした: custom_emoji_idが見つかりません"
 
-#: src/sticker_convert/uploaders/upload_mastodon.py:199
+#: src/sticker_convert/uploaders/upload_mastodon.py:202
 #, python-brace-format
 msgid "Assigned category {} to {}"
 msgstr "カテゴリ {} を {} に割り当てられました"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:81
+#: src/sticker_convert/uploaders/upload_misskey.py:82
 msgid "Note: misskey_token required for uploading to Misskey"
 msgstr "注意：Misskeyへアプロードの際にはmisskey_tokenが必要です"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:84
+#: src/sticker_convert/uploaders/upload_misskey.py:85
 msgid "Note: misskey_url required for uploading to Misskey"
 msgstr "注意：Misskeyへアプロードの際にはmisskey_urlが必要です"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:115
-#: src/sticker_convert/uploaders/upload_misskey.py:131
+#: src/sticker_convert/uploaders/upload_misskey.py:117
+#: src/sticker_convert/uploaders/upload_misskey.py:133
 #, python-brace-format
 msgid "Failed to bulk upload to misskey: {}"
 msgstr "misskeyへの一括アップロードに失敗しました: {}"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:150
+#: src/sticker_convert/uploaders/upload_misskey.py:152
 #, python-brace-format
 msgid "Failed to upload {} to Misskey as not png or gif"
 msgstr ""
 "{} を Misskey にアップロードできませんでした。png または gif 形式ではないため"
 "です。"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:178
+#: src/sticker_convert/uploaders/upload_misskey.py:181
 #, python-brace-format
 msgid "Failed to upload {} to misskey: {}"
 msgstr "{} を misskey にアップロードできませんでした: {}"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:206
-#: src/sticker_convert/uploaders/upload_viber.py:148
+#: src/sticker_convert/uploaders/upload_misskey.py:209
+#: src/sticker_convert/uploaders/upload_viber.py:150
 #, python-brace-format
 msgid "Uploaded {}"
 msgstr "{}をアップロードされました"
 
-#: src/sticker_convert/uploaders/upload_misskey.py:210
+#: src/sticker_convert/uploaders/upload_misskey.py:213
 #, python-brace-format
 msgid "Failed to upload {} to misskey: {} {}"
 msgstr "{} を misskey にアップロードできませんでした: {} {}"
 
-#: src/sticker_convert/uploaders/xcode_imessage.py:47
+#: src/sticker_convert/uploaders/xcode_imessage.py:49
 msgid "author is required for creating Xcode iMessage sticker pack"
 msgstr "Xcode iMessageスタンプパックを作成するには作成者が必要です"
 
-#: src/sticker_convert/uploaders/xcode_imessage.py:51
+#: src/sticker_convert/uploaders/xcode_imessage.py:53
 msgid "title is required for creating Xcode iMessage sticker pack"
 msgstr "Xcode iMessageスタンプパックを作成するにはタイトルが必要です"
 
-#: src/sticker_convert/uploaders/xcode_imessage.py:73
+#: src/sticker_convert/uploaders/xcode_imessage.py:75
 #, python-brace-format
 msgid "Verifying {} for creating Xcode iMessage sticker pack"
 msgstr "Xcode iMessageスタンプパックを作成するための{}を確認しています"
 
-#: src/sticker_convert/uploaders/xcode_imessage.py:156
+#: src/sticker_convert/uploaders/xcode_imessage.py:158
 msgid "Failed to create Xcode project: ios-message-stickers-template not found"
 msgstr ""
 "Xcodeプロジェクトの作成に失敗しました: ios-message-stickers-templateが見つか"
@@ -831,7 +851,7 @@ msgid "Verifying {} for uploading to signal"
 msgstr "Signalにアップロードするために{}を検証しています"
 
 #: src/sticker_convert/uploaders/upload_signal.py:61
-#: src/sticker_convert/uploaders/upload_telegram.py:134
+#: src/sticker_convert/uploaders/upload_telegram.py:136
 #, python-brace-format
 msgid "Warning: Cannot find emoji for file {}, using default emoji..."
 msgstr "警告: {}の絵文字が見つかりません、デフォルトの絵文字を使用します..."
@@ -857,8 +877,8 @@ msgid "password required for uploading to Signal"
 msgstr "Signalへのアップロードにはパスワードが必要です"
 
 #: src/sticker_convert/uploaders/upload_signal.py:147
-#: src/sticker_convert/uploaders/upload_viber.py:66
-#: src/sticker_convert/uploaders/upload_telegram.py:281
+#: src/sticker_convert/uploaders/upload_viber.py:68
+#: src/sticker_convert/uploaders/upload_telegram.py:283
 #, python-brace-format
 msgid "title cannot be {}"
 msgstr "タイトルは{}にすることはできません"
@@ -869,7 +889,7 @@ msgid "author cannot be {}"
 msgstr "著者は{}にすることはできません"
 
 #: src/sticker_convert/uploaders/upload_signal.py:193
-#: src/sticker_convert/uploaders/upload_telegram.py:326
+#: src/sticker_convert/uploaders/upload_telegram.py:328
 #, python-brace-format
 msgid "Uploading pack {}"
 msgstr "スタンプパック{}をアップロードしています"
@@ -879,89 +899,110 @@ msgstr "スタンプパック{}をアップロードしています"
 msgid "Failed to upload pack {}. Reason: {}"
 msgstr "スタンプパック{}をアップロードできませんでした。原因：{}"
 
-#: src/sticker_convert/uploaders/upload_viber.py:42
+#: src/sticker_convert/uploaders/upload_viber.py:44
 msgid "Viber auth required for uploading to viber"
 msgstr "Viber へのアップロードにはViber認証が必要です"
 
-#: src/sticker_convert/uploaders/upload_viber.py:51
+#: src/sticker_convert/uploaders/upload_viber.py:53
 msgid "Invalid Viber auth: Missing member_id"
 msgstr "無効なViber認証: member_id がありません"
 
-#: src/sticker_convert/uploaders/upload_viber.py:54
+#: src/sticker_convert/uploaders/upload_viber.py:56
 msgid "Invalid Viber auth: Missing m_token"
 msgstr "無効なViber認証: m_token がありません"
 
-#: src/sticker_convert/uploaders/upload_viber.py:57
+#: src/sticker_convert/uploaders/upload_viber.py:59
 msgid "Invalid Viber auth: Missing m_ts"
 msgstr "無効なViber認証: m_ts がありません"
 
-#: src/sticker_convert/uploaders/upload_viber.py:103
+#: src/sticker_convert/uploaders/upload_viber.py:105
 #, python-brace-format
 msgid "Verifying {} for uploading to Viber"
 msgstr "Viber にアップロードするために{}を検証しています"
 
-#: src/sticker_convert/uploaders/upload_viber.py:117
-#: src/sticker_convert/uploaders/upload_whatsapp.py:165
+#: src/sticker_convert/uploaders/upload_viber.py:119
+#: src/sticker_convert/uploaders/upload_whatsapp.py:167
 #, python-brace-format
 msgid "Warning: Cannot compress file {}, skip this file..."
 msgstr ""
 "警告: ファイル{}を圧縮できません。このファイルはスキップしてください..."
 
-#: src/sticker_convert/uploaders/upload_viber.py:152
-#: src/sticker_convert/uploaders/upload_viber.py:162
+#: src/sticker_convert/uploaders/upload_viber.py:154
+#: src/sticker_convert/uploaders/upload_viber.py:164
 #, python-brace-format
 msgid "Failed to upload {}: {} {}"
 msgstr "{}のアップロードに失敗しました: {} {}"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:59
+#: src/sticker_convert/uploaders/upload_whatsapp.py:61
 msgid "Title is required for compressing .wastickers"
 msgstr ".wastickersを圧縮するにはタイトルが必要です"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:62
+#: src/sticker_convert/uploaders/upload_whatsapp.py:64
 msgid "Author is required for compressing .wastickers"
 msgstr ".wastickersを圧縮するには作成者が必要です"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:97
+#: src/sticker_convert/uploaders/upload_whatsapp.py:99
 #, python-brace-format
 msgid "Creating cover using {}"
 msgstr "{} を使用して表紙を作成する"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:108
-#: src/sticker_convert/uploaders/upload_whatsapp.py:126
+#: src/sticker_convert/uploaders/upload_whatsapp.py:110
+#: src/sticker_convert/uploaders/upload_whatsapp.py:128
 #, python-brace-format
 msgid "Warning: Cannot compress cover {}, unable to create .wastickers"
 msgstr "警告: カバー{}を圧縮できません。.wastickers を作成できません"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:141
+#: src/sticker_convert/uploaders/upload_whatsapp.py:143
 #, python-brace-format
 msgid "Verifying {} for compressing into .wastickers"
 msgstr ".wastickers に圧縮するための{}を確認しています"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:176
+#: src/sticker_convert/uploaders/upload_whatsapp.py:178
 #, python-brace-format
 msgid "Uploading {}..."
 msgstr "{} をアップロード..."
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:193
+#: src/sticker_convert/uploaders/upload_whatsapp.py:195
 #, python-brace-format
 msgid "Uploaded {} to WhatsApp group 'sticker-whatsapp-bridge'"
 msgstr "{} をWhatsAppグループ'sticker-whatsapp-bridge'へアップロードしました"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:198
-#: src/sticker_convert/auth/auth_whatsapp.py:177
+#: src/sticker_convert/uploaders/upload_whatsapp.py:200
+#: src/sticker_convert/uploaders/upload_whatsapp.py:247
+#: src/sticker_convert/auth/auth_whatsapp.py:180
 msgid "Login WhatsApp success"
 msgstr "WhatsAppログインしました"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:201
+#: src/sticker_convert/uploaders/upload_whatsapp.py:203
 #, python-brace-format
 msgid "Failed to upload {}: {}"
 msgstr "{} をアプロードできません：{}"
 
-#: src/sticker_convert/uploaders/upload_whatsapp.py:205
+#: src/sticker_convert/uploaders/upload_whatsapp.py:207
 msgid "Note: WhatsApp not setup yet for uploading"
 msgstr "注意：WhatsAppはまだアップロード用に設定されていません"
 
-#: src/sticker_convert/uploaders/upload_telegram.py:24
+#: src/sticker_convert/uploaders/upload_whatsapp.py:222
+msgid ""
+"WhatsApp Web cannot send audio sticker inside stickerpack\n"
+"Uploading audio sticker as individual stickers"
+msgstr ""
+"WhatsApp Webでは、ステッカーパック内の音声ステッカーを送信できません音声ス"
+"テッカーを個別のステッカーとしてアップロードします"
+
+#: src/sticker_convert/uploaders/upload_whatsapp.py:243
+#, python-brace-format
+msgid "Uploaded audio sticker {} to WhatsApp group 'sticker-whatsapp-bridge'"
+msgstr ""
+"音声ステッカー {} をWhatsAppグループ 'sticker-whatsapp-bridge' にアップロード"
+"しました"
+
+#: src/sticker_convert/uploaders/upload_whatsapp.py:250
+#, python-brace-format
+msgid "Error during upload: {}"
+msgstr "アップロード中にエラーが発生しました: {}"
+
+#: src/sticker_convert/uploaders/upload_telegram.py:26
 #, python-brace-format
 msgid ""
 "Warning: Pack {} already exists.\n"
@@ -973,27 +1014,27 @@ msgstr ""
 "スタンプパック内のスタンプをすべて削除しますか?\n"
 "注: パックを再作成した後、パックが再表示されるまで約3分間お待ちください。"
 
-#: src/sticker_convert/uploaders/upload_telegram.py:92
-#: src/sticker_convert/downloaders/download_telegram.py:40
+#: src/sticker_convert/uploaders/upload_telegram.py:94
+#: src/sticker_convert/downloaders/download_telegram.py:41
 msgid "Download failed: Invalid credentials"
 msgstr "ダウンロード失敗: 認証情報が無効です"
 
-#: src/sticker_convert/uploaders/upload_telegram.py:113
+#: src/sticker_convert/uploaders/upload_telegram.py:115
 #, python-brace-format
 msgid "Deleting all stickers from pack {}"
 msgstr "スタンプパック{}からすべてのスタンプを削除しています"
 
-#: src/sticker_convert/uploaders/upload_telegram.py:118
+#: src/sticker_convert/uploaders/upload_telegram.py:120
 #, python-brace-format
 msgid "Not deleting existing pack {}"
 msgstr "既存のスタンプパック{}を削除しません"
 
-#: src/sticker_convert/uploaders/upload_telegram.py:128
+#: src/sticker_convert/uploaders/upload_telegram.py:130
 #, python-brace-format
 msgid "Verifying {} for uploading to telegram"
 msgstr "Telegramにアップロードするために{}を検証しています"
 
-#: src/sticker_convert/uploaders/upload_telegram.py:142
+#: src/sticker_convert/uploaders/upload_telegram.py:144
 #, python-brace-format
 msgid ""
 "Warning: {emoji} emoji for file {file}, exceeding limit of 20, keep first 20 "
@@ -1002,7 +1043,7 @@ msgstr ""
 "警告: ファイル{file}の絵文字{emoji}が20個の制限を超えています。最初の20個のみ"
 "を保持します..."
 
-#: src/sticker_convert/uploaders/upload_telegram.py:268
+#: src/sticker_convert/uploaders/upload_telegram.py:270
 #, python-brace-format
 msgid "Finish uploading {}"
 msgstr "{}のアップロードしました"
@@ -1014,38 +1055,38 @@ msgstr "{}のアップロードしました"
 msgid "Download failed: Failed to get metadata"
 msgstr "ダウンロードに失敗しました: メタデータの取得に失敗しました"
 
-#: src/sticker_convert/downloaders/download_discord.py:27
+#: src/sticker_convert/downloaders/download_discord.py:29
 msgid "Error: Downloading from Discord requires token"
 msgstr "エラー: Discord からのダウンロードにはtokenが必要です"
 
-#: src/sticker_convert/downloaders/download_discord.py:39
+#: src/sticker_convert/downloaders/download_discord.py:41
 msgid "Error: Invalid url"
 msgstr "エラー: 無効な URL"
 
-#: src/sticker_convert/downloaders/download_base.py:97
-#: src/sticker_convert/downloaders/download_base.py:141
+#: src/sticker_convert/downloaders/download_base.py:96
+#: src/sticker_convert/downloaders/download_base.py:140
 #, python-brace-format
 msgid "Downloading {}"
 msgstr "{}をダウンロード中"
 
-#: src/sticker_convert/downloaders/download_base.py:108
-#: src/sticker_convert/downloaders/download_base.py:172
+#: src/sticker_convert/downloaders/download_base.py:107
+#: src/sticker_convert/downloaders/download_base.py:171
 #: src/sticker_convert/downloaders/download_line.py:453
 #: src/sticker_convert/downloaders/download_band.py:91
-#: src/sticker_convert/downloaders/download_whatsapp.py:63
-#: src/sticker_convert/downloaders/download_whatsapp.py:80
+#: src/sticker_convert/downloaders/download_whatsapp.py:71
+#: src/sticker_convert/downloaders/download_whatsapp.py:100
 #: src/sticker_convert/auth/telegram_api.py:339
 #: src/sticker_convert/auth/telegram_api.py:675
 #, python-brace-format
 msgid "Downloaded {}"
 msgstr "{}ダウンロード済み"
 
-#: src/sticker_convert/downloaders/download_base.py:111
+#: src/sticker_convert/downloaders/download_base.py:110
 #, python-brace-format
 msgid "Error {}: {} (tried {}/{} times)"
 msgstr "エラー {}: {} ({}/{} 回試行)"
 
-#: src/sticker_convert/downloaders/download_base.py:162
+#: src/sticker_convert/downloaders/download_base.py:161
 #, python-brace-format
 msgid "Cannot download {} (tried {}/{} times): {}"
 msgstr "{} をダウンロードできません（{}/{} 回試行しました）: {}"
@@ -1123,27 +1164,27 @@ msgstr "ダウンロードに失敗しました: URL が認識されません"
 msgid "Download failed: Cannot download metadata for sticker pack"
 msgstr "ダウンロード失敗: スタンプパックのメタデータをダウンロードできません"
 
-#: src/sticker_convert/downloaders/download_signal.py:52
+#: src/sticker_convert/downloaders/download_signal.py:53
 #, python-brace-format
 msgid "Warning: Downloaded {} but cannot get file codec"
 msgstr "警告: {} をダウンロードしましたが、ファイル コーデックを取得できません"
 
-#: src/sticker_convert/downloaders/download_signal.py:59
+#: src/sticker_convert/downloaders/download_signal.py:60
 #, python-brace-format
 msgid "Downloaded {}.{}"
 msgstr "{} をダウンロードしました。{}"
 
-#: src/sticker_convert/downloaders/download_signal.py:74
+#: src/sticker_convert/downloaders/download_signal.py:75
 #, python-brace-format
 msgid "Downloaded cover.{}"
 msgstr "ダウンロードしたカバー。{}"
 
-#: src/sticker_convert/downloaders/download_signal.py:84
-#: src/sticker_convert/downloaders/download_telegram.py:22
+#: src/sticker_convert/downloaders/download_signal.py:85
+#: src/sticker_convert/downloaders/download_telegram.py:23
 msgid "Download failed: Unrecognized URL format"
 msgstr "ダウンロード失敗: 認識できない URL 形式"
 
-#: src/sticker_convert/downloaders/download_signal.py:93
+#: src/sticker_convert/downloaders/download_signal.py:94
 #, python-brace-format
 msgid "Failed to download pack. Reason: {}"
 msgstr "スタンプパックのダウンロードに失敗しました。原因：{}"
@@ -1157,28 +1198,28 @@ msgstr "無効な URL: {}"
 msgid "Download failed: Cannot get pack info"
 msgstr "ダウンロード失敗: スタンプパック情報を取得できません"
 
-#: src/sticker_convert/downloaders/download_whatsapp.py:34
+#: src/sticker_convert/downloaders/download_whatsapp.py:36
 msgid "Logging in WhatsApp, please wait..."
 msgstr "ただ今WhatsAppログイン中、お待ちください..."
 
-#: src/sticker_convert/downloaders/download_whatsapp.py:35
+#: src/sticker_convert/downloaders/download_whatsapp.py:38
 msgid ""
 "Please send stickers to WhatsApp group 'sticker-whatsapp-bridge'; When done, "
 "press OK"
 msgstr ""
-"スタンプはWhatsAppグループ「sticker-whatsapp-bridge」までお送りください。"
-"完了したら、OKを押してください。"
+"スタンプはWhatsAppグループ「sticker-whatsapp-bridge」までお送りください。完了"
+"したら、OKを押してください。"
 
-#: src/sticker_convert/downloaders/download_whatsapp.py:89
+#: src/sticker_convert/downloaders/download_whatsapp.py:110
 #, python-brace-format
 msgid "Failed to download: {}"
 msgstr "ダウンロードできません：{}"
 
-#: src/sticker_convert/downloaders/download_telegram.py:35
+#: src/sticker_convert/downloaders/download_telegram.py:36
 msgid "Download failed: No credentials"
 msgstr "ダウンロードに失敗しました: 認証情報がありません"
 
-#: src/sticker_convert/job.py:119
+#: src/sticker_convert/job.py:120
 #, python-brace-format
 msgid ""
 "##### EXCEPTION #####\n"
@@ -1193,16 +1234,16 @@ msgstr ""
 "{tb}\n"
 "################"
 
-#: src/sticker_convert/job.py:174
+#: src/sticker_convert/job.py:175
 #, python-brace-format
 msgid "Warning: A process exited with error (code {})"
 msgstr "警告: プロセスがエラーで終了しました (コード {})"
 
-#: src/sticker_convert/job.py:247
+#: src/sticker_convert/job.py:248
 msgid "An error occured during this run."
 msgstr "この実行中にエラーが発生しました。"
 
-#: src/sticker_convert/job.py:250
+#: src/sticker_convert/job.py:251
 msgid ""
 "##########\n"
 "Summary:\n"
@@ -1212,15 +1253,15 @@ msgstr ""
 "概要:\n"
 "#####\n"
 
-#: src/sticker_convert/job.py:257
+#: src/sticker_convert/job.py:258
 msgid "Export results:\n"
 msgstr "エクスポート結果:\n"
 
-#: src/sticker_convert/job.py:260
+#: src/sticker_convert/job.py:261
 msgid "Export result: None"
 msgstr "エクスポート結果: なし"
 
-#: src/sticker_convert/job.py:278
+#: src/sticker_convert/job.py:279
 msgid ""
 "\n"
 "    If you want to upload the results by yourself,\n"
@@ -1230,7 +1271,7 @@ msgstr ""
 "    結果を自分でアップロードしたい場合は、\n"
 "    出力には\"ローカルディレクトリのみに保存\"を選択します\n"
 
-#: src/sticker_convert/job.py:285
+#: src/sticker_convert/job.py:286
 msgid ""
 "\n"
 "Not officially supported by telegram, sticker may become broken / removed in "
@@ -1240,7 +1281,7 @@ msgstr ""
 "Telegram では公式にサポートされていないため、将来的にステッカーが再生不能、又"
 "は削除される可能性があります。\n"
 
-#: src/sticker_convert/job.py:288
+#: src/sticker_convert/job.py:289
 msgid ""
 "\n"
 "Hint: duration spoof is enabled."
@@ -1248,7 +1289,7 @@ msgstr ""
 "\n"
 "ヒント：再生時間偽装がオンになっている。"
 
-#: src/sticker_convert/job.py:290
+#: src/sticker_convert/job.py:291
 msgid ""
 "\n"
 "Hint: duration spoof is disabled."
@@ -1256,7 +1297,7 @@ msgstr ""
 "\n"
 "ヒント：再生時間偽装がオフになっている。"
 
-#: src/sticker_convert/job.py:292
+#: src/sticker_convert/job.py:293
 msgid ""
 "\n"
 "If duration exceeds limit, playback speed will be adjusted such that "
@@ -1266,7 +1307,7 @@ msgstr ""
 "再生時間が制限を超える場合、再生時間が制限内に収まるように再生速度が調整され"
 "ます。"
 
-#: src/sticker_convert/job.py:295
+#: src/sticker_convert/job.py:296
 msgid ""
 "\n"
 "You may enable duration spoof to pretend duration is within limit without "
@@ -1276,7 +1317,7 @@ msgstr ""
 "再生時間偽装をオンすると、再生速度を変えずに再生時間が制限内であるかのように"
 "見えます。"
 
-#: src/sticker_convert/job.py:303
+#: src/sticker_convert/job.py:304
 msgid ""
 "\n"
 "Hint: duration spoof is enabled, but video format does not support this."
@@ -1285,7 +1326,7 @@ msgstr ""
 "ヒント：再生時間偽装がオンですが、動画フォーマットがこの機能をサポート出来ま"
 "せん。"
 
-#: src/sticker_convert/job.py:305
+#: src/sticker_convert/job.py:306
 msgid ""
 "\n"
 "Only mkv/webm video format support this option.\n"
@@ -1293,7 +1334,7 @@ msgstr ""
 "\n"
 "このオプションをサポートするのは mkv/webm ビデオフォーマットのみです。\n"
 
-#: src/sticker_convert/job.py:308
+#: src/sticker_convert/job.py:309
 msgid ""
 "\n"
 "[X] Input and output directories cannot be the same\n"
@@ -1301,7 +1342,7 @@ msgstr ""
 "\n"
 "[X] 入力ディレクトリと出力ディレクトリを同じにすることはできません\n"
 
-#: src/sticker_convert/job.py:311
+#: src/sticker_convert/job.py:312
 msgid ""
 "\n"
 "[X] Unrecognized URL input source\n"
@@ -1309,7 +1350,7 @@ msgstr ""
 "\n"
 "[X] 認識できない URL 入力ソース\n"
 
-#: src/sticker_convert/job.py:315
+#: src/sticker_convert/job.py:319
 msgid ""
 "\n"
 "[X] URL address cannot be empty.\n"
@@ -1322,17 +1363,17 @@ msgstr ""
 "    ローカルファイルのみを使用したい場合は、\n"
 "    \"入力ソース\"に\"ローカルディレクトリのみに保存\"を選択してください。\n"
 
-#: src/sticker_convert/job.py:326
+#: src/sticker_convert/job.py:330
 msgid "[X] Downloading from and uploading to telegram requires bot token.\n"
 msgstr ""
 "[X] TelegramからのダウンロードとTelegramへのアップロードにはbot tokenが必要で"
 "す。\n"
 
-#: src/sticker_convert/job.py:334
+#: src/sticker_convert/job.py:338
 msgid "[X] Downloading from Discord requires token.\n"
 msgstr "[X] Discord からダウンロードするにはtokenが必要です。\n"
 
-#: src/sticker_convert/job.py:338
+#: src/sticker_convert/job.py:342
 msgid ""
 "[X] Uploading to telegram requires user_id \n"
 "    (From real account, not bot account).\n"
@@ -1340,25 +1381,25 @@ msgstr ""
 "[X] Telegramにアップロードするには user_id が必要です \n"
 "    (ボットアカウントではなく、実際のアカウントから)。\n"
 
-#: src/sticker_convert/job.py:346
+#: src/sticker_convert/job.py:350
 msgid "[X] Uploading to signal requires uuid and password.\n"
 msgstr "[X] シグナルにアップロードするには、uuid とパスワードが必要です。\n"
 
-#: src/sticker_convert/job.py:350
+#: src/sticker_convert/job.py:354
 msgid "[X] Uploading to Viber requires auth data.\n"
 msgstr "[X] Viber へのアップロードには認証データが必要です。\n"
 
-#: src/sticker_convert/job.py:365
+#: src/sticker_convert/job.py:369
 #, python-brace-format
 msgid "[X] {output_option} requires {metadata}\n"
 msgstr "[X] {output_option} には {metadata} が必要です\n"
 
-#: src/sticker_convert/job.py:371
+#: src/sticker_convert/job.py:375
 #, python-brace-format
 msgid "    {metadata} was not supplied and {metadata}.txt is absent\n"
 msgstr "    {metadata} が指定されておらず、{metadata}.txt がありません\n"
 
-#: src/sticker_convert/job.py:375
+#: src/sticker_convert/job.py:379
 #, python-brace-format
 msgid ""
 "    {metadata} was not supplied and input source will not provide "
@@ -1366,7 +1407,7 @@ msgid ""
 msgstr ""
 "    {metadata} が指定されていないため、入力ソースが提供しません {metadata}\n"
 
-#: src/sticker_convert/job.py:378
+#: src/sticker_convert/job.py:382
 #, python-brace-format
 msgid ""
 "    Supply the {metadata} by filling in the option, or\n"
@@ -1375,12 +1416,12 @@ msgstr ""
 "    オプションで{metadata}を指定するか、\n"
 "    {metadata}.txtに{metadata}を入力してください。\n"
 
-#: src/sticker_convert/job.py:382
+#: src/sticker_convert/job.py:386
 #, python-brace-format
 msgid "[!] {output_option} requires {metadata}\n"
 msgstr "[!] {output_option} には {metadata} が必要です\n"
 
-#: src/sticker_convert/job.py:388
+#: src/sticker_convert/job.py:392
 #, python-brace-format
 msgid ""
 "    {metadata} was not supplied but {metadata}.txt is present\n"
@@ -1389,7 +1430,7 @@ msgstr ""
 "    {metadata} が指定されていませんでしたが、{metadata}.txt は存在します\n"
 "    {metadata}.txt で {metadata} 名を使用しています\n"
 
-#: src/sticker_convert/job.py:418
+#: src/sticker_convert/job.py:422
 msgid ""
 "Compression preset does not match export option\n"
 "You may continue, but the files will need to be compressed again before "
@@ -1401,7 +1442,7 @@ msgstr ""
 "続行できますが、エクスポート前にファイルを再度圧縮する必要があります。圧縮プ"
 "リセットが出力オプションと一致するを選択することをお勧めします。続けますか?"
 
-#: src/sticker_convert/job.py:437
+#: src/sticker_convert/job.py:441
 #, python-brace-format
 msgid ""
 "\n"
@@ -1411,7 +1452,7 @@ msgstr ""
 "[X] {param} は -1 から正の無限大まででなければなりません。{value} が指定され"
 "ました。"
 
-#: src/sticker_convert/job.py:450
+#: src/sticker_convert/job.py:454
 #, python-brace-format
 msgid ""
 "\n"
@@ -1422,7 +1463,7 @@ msgstr ""
 "[X] scale_filter {scale_filter} は有効なオプションではありません\n"
 "    有効なオプション: nearest, box, bilinear, hamming, bicubic, lanczos"
 
-#: src/sticker_convert/job.py:463
+#: src/sticker_convert/job.py:467
 #, python-brace-format
 msgid ""
 "\n"
@@ -1433,7 +1474,7 @@ msgstr ""
 "[X] quantize_method {quantize_method} は有効なオプションではありません\n"
 "    有効なオプション: imagequant、fastoctree、maxcoverage、mediancut、none"
 
-#: src/sticker_convert/job.py:473
+#: src/sticker_convert/job.py:477
 #, python-brace-format
 msgid ""
 "\n"
@@ -1442,7 +1483,7 @@ msgstr ""
 "\n"
 "[X] bg_color {bg_color} は有効な色の 16 進数ではありません"
 
-#: src/sticker_convert/job.py:499
+#: src/sticker_convert/job.py:503
 #, python-brace-format
 msgid ""
 "WARNING: {path_type} directory is set to {path}.\n"
@@ -1459,19 +1500,19 @@ msgstr ""
 "\"archive_*\" に移動されるの可能性があります。\n"
 "データに損傷を与える可能性があります。続行しますか?"
 
-#: src/sticker_convert/job.py:543
+#: src/sticker_convert/job.py:547
 msgid "Skip moving old files in input directory as input source is local"
 msgstr ""
 "入力ソースがローカルであるため、入力ディレクトリ内の古いファイルの移動をス"
 "キップします"
 
-#: src/sticker_convert/job.py:547
+#: src/sticker_convert/job.py:551
 msgid "Skip moving old files in input directory as input source is empty"
 msgstr ""
 "入力ソースが空であるため、入力ディレクトリ内の古いファイルの移動をスキップし"
 "ます"
 
-#: src/sticker_convert/job.py:553
+#: src/sticker_convert/job.py:557
 #, python-brace-format
 msgid ""
 "Moving old files in input directory to {archive_dir} as input source is not "
@@ -1480,58 +1521,84 @@ msgstr ""
 "入力ソースがローカルではないため、入力ディレクトリ内の古いファイルを"
 "{archive_dir}に移動します"
 
-#: src/sticker_convert/job.py:563
+#: src/sticker_convert/job.py:567
 msgid "Skip moving old files in output directory as no_compress is True"
 msgstr ""
 "no_compress が True であるため、出力ディレクトリ内の古いファイルの移動をス"
 "キップします"
 
-#: src/sticker_convert/job.py:567
+#: src/sticker_convert/job.py:571
 msgid "Skip moving old files in output directory as output source is empty"
 msgstr ""
 "出力ソースが空であるため、出力ディレクトリ内の古いファイルの移動をスキップし"
 "ます"
 
-#: src/sticker_convert/job.py:572
+#: src/sticker_convert/job.py:576
 #, python-brace-format
 msgid "Moving old files in output directory to {archive_dir}"
 msgstr "出力ディレクトリ内の古いファイルを {archive_dir} に移動します"
 
-#: src/sticker_convert/job.py:642
+#: src/sticker_convert/job.py:646
 msgid "Downloading..."
 msgstr "ダウンロード中..."
 
-#: src/sticker_convert/job.py:644
+#: src/sticker_convert/job.py:648
 msgid "Skipped download (No files to download)"
 msgstr "ダウンロードをスキップしました (ダウンロードするファイルがありません)"
 
-#: src/sticker_convert/job.py:645
+#: src/sticker_convert/job.py:649
 msgid "Download: Skipped (No files to download)"
 msgstr ""
 "ダウンロード: スキップされました (ダウンロードするファイルがありません)"
 
-#: src/sticker_convert/job.py:678
+#: src/sticker_convert/job.py:674
+#, python-brace-format
+msgid "Download: {}/{} stickers success"
+msgstr "ダウンロード: {}/{} スタンプ成功"
+
+#: src/sticker_convert/job.py:681
 msgid "Skipped compression (no_compress is set to True)"
 msgstr "圧縮をスキップしました (no_compress が True に設定されています)"
 
-#: src/sticker_convert/job.py:691
+#: src/sticker_convert/job.py:694
 msgid "Input directory is empty, nothing to copy to output directory"
 msgstr "入力ディレクトリが空です。出力ディレクトリにコピーするものはありません"
 
-#: src/sticker_convert/job.py:696
+#: src/sticker_convert/job.py:699
 msgid "Output directory is not empty, not copying files from input directory"
 msgstr ""
 "出力ディレクトリが空ではありません。入力ディレクトリからファイルをコピーして"
 "いません"
 
-#: src/sticker_convert/job.py:701
+#: src/sticker_convert/job.py:704
 msgid "Output directory is empty, copying files from input directory"
 msgstr ""
 "出力ディレクトリが空です。入力ディレクトリからファイルをコピーしています"
 
-#: src/sticker_convert/job.py:734
+#: src/sticker_convert/job.py:710
+msgid "Compress: Skipped (no_compress is set to True)"
+msgstr "圧縮：スキップ（no_compressがTrueに設定されています）"
+
+#: src/sticker_convert/job.py:711
+msgid "Compressing..."
+msgstr "圧縮中..."
+
+#: src/sticker_convert/job.py:733
 msgid "Skipped compression (No files to compress)"
 msgstr "圧縮をスキップしました (圧縮するファイルがありません)"
+
+#: src/sticker_convert/job.py:734
+msgid "Compress: Skipped (No files to compress)"
+msgstr "圧縮：スキップ（圧縮するファイルがありません）"
+
+#: src/sticker_convert/job.py:767
+msgid "Failed"
+msgstr "失敗しました"
+
+#: src/sticker_convert/job.py:771
+#, python-brace-format
+msgid "Compress: {}/{} stickers success"
+msgstr "圧縮：{}/{} スタンプ成功"
 
 #: src/sticker_convert/job.py:777
 msgid "Skipped export (Saving to local directory only)"
@@ -1550,48 +1617,48 @@ msgstr "エクスポート中..."
 msgid "An error occured while exporting stickers"
 msgstr "ステッカーのエクスポート中にエラーが発生しました"
 
-#: src/sticker_convert/job.py:844 src/sticker_convert/job.py:848
+#: src/sticker_convert/job.py:844 src/sticker_convert/job.py:847
 #, python-brace-format
 msgid "Export: {stickers_ok}/{stickers_total} stickers success"
 msgstr ""
-"エクスポート: {stickers_ok}/{stickers_total} 個のステッカーが成功しました"
+"エクスポート: {stickers_ok}/{stickers_total} 個のスタンプが成功しました"
 
-#: src/sticker_convert/auth/telegram_api.py:29
+#: src/sticker_convert/auth/telegram_api.py:31
 #, python-brace-format
 msgid "Cannot upload any sticker. Reason: {}"
 msgstr "スタンプをアップロードできません。原因：{}"
 
-#: src/sticker_convert/auth/telegram_api.py:30
+#: src/sticker_convert/auth/telegram_api.py:32
 #, python-brace-format
 msgid "Cannot upload pack {}. Reason: {}"
 msgstr "スタンプパック{}をアップロードできません。原因：{}"
 
-#: src/sticker_convert/auth/telegram_api.py:31
+#: src/sticker_convert/auth/telegram_api.py:33
 #, python-brace-format
 msgid "Cannot delete pack of {}. Reason: {}"
 msgstr "スタンプパック{}を削除できません。原因：{}"
 
-#: src/sticker_convert/auth/telegram_api.py:33
+#: src/sticker_convert/auth/telegram_api.py:35
 #, python-brace-format
 msgid "Cannot upload sticker {sticker} of {pack}. Reason: {reason}"
 msgstr ""
 "スタンプパック{pack}のスタンプ{sticker}をアップロードできません。原因："
 "{reason}"
 
-#: src/sticker_convert/auth/telegram_api.py:35
+#: src/sticker_convert/auth/telegram_api.py:37
 #, python-brace-format
 msgid "Cannot set pack icon for {}. Reason: {}"
 msgstr "{}のスタンプパックアイコンを設定できません。原因：{}"
 
-#: src/sticker_convert/auth/telegram_api.py:98
+#: src/sticker_convert/auth/telegram_api.py:100
 msgid "Token and userid required for uploading to telegram"
 msgstr "Telegramへのアップロードにはtokenとuseridが必要です"
 
-#: src/sticker_convert/auth/telegram_api.py:101
+#: src/sticker_convert/auth/telegram_api.py:103
 msgid "Token required for downloading from telegram"
 msgstr "Telegramからダウンロードするにはtokenが必要です"
 
-#: src/sticker_convert/auth/telegram_api.py:108
+#: src/sticker_convert/auth/telegram_api.py:110
 msgid "Invalid userid, should contain numbers only"
 msgstr "useridが無効です。数字のみを含めてください"
 
@@ -1680,7 +1747,7 @@ msgstr ""
 msgid "Failed to download cover{}: {}"
 msgstr "カバーをダウンロードできませんでした{}: {}"
 
-#: src/sticker_convert/auth/auth_signal.py:20
+#: src/sticker_convert/auth/auth_signal.py:22
 msgid ""
 "Signal Desktop not detected.\n"
 "Download and install Signal Desktop version\n"
@@ -1690,15 +1757,15 @@ msgstr ""
 "Signal デスクトップバージョンをインストールします\n"
 "インストール後、続行する前に Signal デスクトップバージョンを終了してください"
 
-#: src/sticker_convert/auth/auth_signal.py:71
+#: src/sticker_convert/auth/auth_signal.py:73
 msgid "Getting Signal credentials..."
 msgstr "Signal 認証情報を取得しています..."
 
-#: src/sticker_convert/auth/auth_signal.py:77
+#: src/sticker_convert/auth/auth_signal.py:79
 msgid "Failed to get uuid and password"
 msgstr "UUIDとパスワードの取得に失敗しました"
 
-#: src/sticker_convert/auth/auth_signal.py:136
+#: src/sticker_convert/auth/auth_signal.py:138
 #, python-brace-format
 msgid ""
 "Got uuid and password successfully:\n"
@@ -1709,38 +1776,38 @@ msgstr ""
 "uuid={}\n"
 "password={}"
 
-#: src/sticker_convert/auth/auth_line.py:19
+#: src/sticker_convert/auth/auth_line.py:21
 msgid "Got Line cookies successfully"
 msgstr "Line Cookieを取得しました"
 
-#: src/sticker_convert/auth/auth_line.py:20
+#: src/sticker_convert/auth/auth_line.py:22
 msgid "Failed to get Line cookies"
 msgstr "Lineクッキーを取得できません"
 
-#: src/sticker_convert/auth/auth_line.py:25
+#: src/sticker_convert/auth/auth_line.py:27
 msgid "Getting Line cookies"
 msgstr "Line Cookieの取得"
 
-#: src/sticker_convert/auth/auth_line.py:28
-#: src/sticker_convert/auth/auth_mastodon.py:26
+#: src/sticker_convert/auth/auth_line.py:30
+#: src/sticker_convert/auth/auth_mastodon.py:28
 msgid "Getting Mastodon cookies"
 msgstr "Mastodonクッキーを取得中"
 
-#: src/sticker_convert/auth/auth_line.py:36
-#: src/sticker_convert/auth/auth_mastodon.py:42
-#: src/sticker_convert/auth/auth_misskey.py:43
+#: src/sticker_convert/auth/auth_line.py:38
+#: src/sticker_convert/auth/auth_mastodon.py:44
+#: src/sticker_convert/auth/auth_misskey.py:45
 msgid "Please install Chrome/Chromium and try again"
 msgstr "Chrome/Chromiumをインストールしてもう一度お試しください"
 
-#: src/sticker_convert/auth/auth_line.py:48
-#: src/sticker_convert/auth/auth_mastodon.py:50
-#: src/sticker_convert/auth/auth_discord.py:103
-#: src/sticker_convert/auth/auth_misskey.py:51
+#: src/sticker_convert/auth/auth_line.py:50
+#: src/sticker_convert/auth/auth_mastodon.py:52
+#: src/sticker_convert/auth/auth_discord.py:105
+#: src/sticker_convert/auth/auth_misskey.py:53
 #, python-brace-format
 msgid "All {} will be closed. Continue?"
 msgstr "すべての {} は閉じられます。続きますか？"
 
-#: src/sticker_convert/auth/auth_viber.py:18
+#: src/sticker_convert/auth/auth_viber.py:20
 msgid ""
 "Viber Desktop not detected.\n"
 "Download and install Viber Desktop,\n"
@@ -1750,7 +1817,7 @@ msgstr ""
 "Viberデスクトップバージョンをダウンロードしてインストールします。\n"
 "次に、Viberデスクトップバージョンにログインして、もう一度試してください。"
 
-#: src/sticker_convert/auth/auth_viber.py:23
+#: src/sticker_convert/auth/auth_viber.py:25
 msgid ""
 "Viber Desktop installed,\n"
 "but viber_auth not found.\n"
@@ -1760,7 +1827,7 @@ msgstr ""
 "しかし、viber_authが見つかりません。\n"
 "Viberデスクトップにログインして、もう一度試してください。"
 
-#: src/sticker_convert/auth/auth_viber.py:28
+#: src/sticker_convert/auth/auth_viber.py:30
 msgid ""
 "You need to disable SIP:\n"
 "1. Restart computer in Recovery mode\n"
@@ -1774,24 +1841,24 @@ msgstr ""
 "3. 「csrutil disable」コマンドを実行します。\n"
 "4. コンピュータを再起動します"
 
-#: src/sticker_convert/auth/auth_viber.py:34
+#: src/sticker_convert/auth/auth_viber.py:36
 msgid "Failed to launch Viber"
 msgstr "Viberの起動に失敗しました"
 
-#: src/sticker_convert/auth/auth_viber.py:35
+#: src/sticker_convert/auth/auth_viber.py:37
 msgid "Failed to read Viber process memory"
 msgstr "Viberプロセスメモリの読み取りに失敗しました"
 
-#: src/sticker_convert/auth/auth_viber.py:105
-#: src/sticker_convert/auth/auth_viber.py:170
+#: src/sticker_convert/auth/auth_viber.py:107
+#: src/sticker_convert/auth/auth_viber.py:172
 msgid "Got viber_auth successfully:\n"
 msgstr "viber_authを取得しました:\n"
 
-#: src/sticker_convert/auth/auth_viber.py:147
+#: src/sticker_convert/auth/auth_viber.py:149
 msgid "Failed to dump memory"
 msgstr "メモリダンプに失敗しました"
 
-#: src/sticker_convert/auth/auth_viber.py:203
+#: src/sticker_convert/auth/auth_viber.py:205
 msgid ""
 "Getting Viber credentials...\n"
 "(This may take a minute)"
@@ -1799,19 +1866,19 @@ msgstr ""
 "Viber認証情報を取得しています...\n"
 "(これには1分ほどかかる場合があります)"
 
-#: src/sticker_convert/auth/auth_mastodon.py:19
+#: src/sticker_convert/auth/auth_mastodon.py:21
 msgid "Got Mastodon cookies successfully"
 msgstr "Mastodonクッキーを取得しました"
 
-#: src/sticker_convert/auth/auth_mastodon.py:20
+#: src/sticker_convert/auth/auth_mastodon.py:22
 msgid "Failed to get Mastodon cookies"
 msgstr "Mastodonクッキーを取得できませんでした"
 
-#: src/sticker_convert/auth/auth_mastodon.py:21
+#: src/sticker_convert/auth/auth_mastodon.py:23
 msgid "Error: mastodon_url required"
 msgstr "エラー：mastodon_urlは必要です"
 
-#: src/sticker_convert/auth/auth_discord.py:20
+#: src/sticker_convert/auth/auth_discord.py:22
 #, python-brace-format
 msgid ""
 "Got token successfully:\n"
@@ -1820,84 +1887,84 @@ msgstr ""
 "tokenを取得しました:\n"
 "token={}"
 
-#: src/sticker_convert/auth/auth_discord.py:21
+#: src/sticker_convert/auth/auth_discord.py:23
 msgid "Failed to get token"
 msgstr "tokenの取得が失敗しました"
 
-#: src/sticker_convert/auth/auth_discord.py:76
+#: src/sticker_convert/auth/auth_discord.py:78
 msgid "Getting Discord authorization token..."
 msgstr "Discord認証tokenを取得しています..."
 
-#: src/sticker_convert/auth/auth_discord.py:95
+#: src/sticker_convert/auth/auth_discord.py:97
 msgid "Please install Discord Desktop or Chrome/Chromium and try again"
 msgstr ""
 "Discordデスクトップバージョンまたは Chrome/Chromium をインストールして、もう"
 "一度お試しください。"
 
-#: src/sticker_convert/auth/auth_misskey.py:20
+#: src/sticker_convert/auth/auth_misskey.py:22
 msgid "Got Misskey storage successfully"
 msgstr "Misskeyストレージを獲得しました"
 
-#: src/sticker_convert/auth/auth_misskey.py:21
+#: src/sticker_convert/auth/auth_misskey.py:23
 msgid "Failed to get Misskey token"
 msgstr "Misskeyトークンを取得できません"
 
-#: src/sticker_convert/auth/auth_misskey.py:22
+#: src/sticker_convert/auth/auth_misskey.py:24
 msgid "Error: misskey_url required"
 msgstr "エラー：misskey_urlは必要です"
 
-#: src/sticker_convert/auth/auth_misskey.py:27
+#: src/sticker_convert/auth/auth_misskey.py:29
 msgid "Getting Misskey storage"
 msgstr "Misskeyストレージを獲得中"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:39
+#: src/sticker_convert/auth/auth_whatsapp.py:41
 msgid "Error: Failed to get latest tag of sticker-whatsapp-bridge"
 msgstr "エラー：sticker-whatsapp-bridge の最新タグを取得できませんでした"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:46
+#: src/sticker_convert/auth/auth_whatsapp.py:48
 #, python-brace-format
 msgid "Found sticker-whatsapp-bridge at {}"
 msgstr "sticker-whatsapp-bridgeを見つけた: {}"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:83
-#: src/sticker_convert/auth/auth_whatsapp.py:87
+#: src/sticker_convert/auth/auth_whatsapp.py:85
+#: src/sticker_convert/auth/auth_whatsapp.py:89
 #, python-brace-format
 msgid "Error: {} is not supported"
 msgstr "エラー：{}はサポートされていません"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:95
+#: src/sticker_convert/auth/auth_whatsapp.py:97
 #, python-brace-format
 msgid "Failed to download sticker-whatsapp-bridge {}"
 msgstr "sticker-whatsapp-bridgeをダウンロードできません"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:101
+#: src/sticker_convert/auth/auth_whatsapp.py:104
 #, python-brace-format
 msgid "Downloaded sticker-whatsapp-bridge {}"
 msgstr "sticker-whatsapp-bridgeをダウンロードしました"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:142
+#: src/sticker_convert/auth/auth_whatsapp.py:145
 msgid "Downloading sticker-whatsapp-bridge..."
 msgstr "sticker-whatsapp-bridgeをダウンロードしています"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:154
+#: src/sticker_convert/auth/auth_whatsapp.py:157
 msgid "Failed to login: whatsapp-sticker-bridge returned nothing"
 msgstr "ログインできません：whatsapp-sticker-bridge返事がない"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:160
+#: src/sticker_convert/auth/auth_whatsapp.py:163
 #, python-brace-format
 msgid "Please enter {} on WhatsApp mobile"
 msgstr "WhatsApp携帯バージョンに{}入力してください"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:171
+#: src/sticker_convert/auth/auth_whatsapp.py:174
 msgid "Please scan WhatsApp Web login QR code"
 msgstr "WhatsApp WebログインQRコードをスキャンしてください"
 
-#: src/sticker_convert/auth/auth_whatsapp.py:179
+#: src/sticker_convert/auth/auth_whatsapp.py:182
 #, python-brace-format
 msgid "Failed to login: {}"
 msgstr "ログインできません：{}"
 
-#: src/sticker_convert/auth/auth_telethon.py:16
+#: src/sticker_convert/auth/auth_telethon.py:18
 #, fuzzy, python-brace-format
 msgid ""
 "1. Visit {telegram_api_url}\n"
@@ -1924,39 +1991,39 @@ msgstr ""
 "5. api_id と api_hash をメモします。\n"
 "完了したら続行"
 
-#: src/sticker_convert/auth/auth_telethon.py:29
+#: src/sticker_convert/auth/auth_telethon.py:31
 msgid "Telethon setup successful"
 msgstr "Telethonのセットアップが成功しました"
 
-#: src/sticker_convert/auth/auth_telethon.py:30
+#: src/sticker_convert/auth/auth_telethon.py:32
 msgid "Telethon setup failed"
 msgstr "Telethonのセットアップに失敗しました"
 
-#: src/sticker_convert/auth/auth_telethon.py:48
+#: src/sticker_convert/auth/auth_telethon.py:50
 msgid "Enter phone number: "
 msgstr "電話番号を入力してください:"
 
-#: src/sticker_convert/auth/auth_telethon.py:60
+#: src/sticker_convert/auth/auth_telethon.py:62
 msgid "Enter code: "
 msgstr "コードを入力してください:"
 
-#: src/sticker_convert/auth/auth_telethon.py:102
+#: src/sticker_convert/auth/auth_telethon.py:104
 msgid "Enter api_id: "
 msgstr "api_idを入力してください:"
 
-#: src/sticker_convert/auth/auth_telethon.py:122
+#: src/sticker_convert/auth/auth_telethon.py:124
 msgid "Error: api_id should be numeric\n"
 msgstr "エラー: api_idは数字のみです\n"
 
-#: src/sticker_convert/auth/auth_telethon.py:124
+#: src/sticker_convert/auth/auth_telethon.py:126
 msgid "Enter api_hash: "
 msgstr "api_hash を入力します。"
 
-#: src/sticker_convert/utils/translate.py:103
+#: src/sticker_convert/utils/translate.py:104
 msgid "Auto"
 msgstr "自動"
 
-#: src/sticker_convert/utils/files/json_manager.py:15
+#: src/sticker_convert/utils/files/json_manager.py:17
 #, python-brace-format
 msgid "{} cannot be found"
 msgstr "{}が見つかりません"
@@ -1977,3 +2044,15 @@ msgstr "Websocketが切断され続ける"
 #, python-brace-format
 msgid "Cannot navigate to about:blank ({})"
 msgstr "about:blankに移動できません({})"
+
+#, python-brace-format
+#~ msgid "Uploading audio stickers {}..."
+#~ msgstr "オーディオステッカーをアップロード中 {}..."
+
+#, python-brace-format
+#~ msgid "[S] Successful audio conversion {} -> {}"
+#~ msgstr "[S] 音声変換成功 {} -> {}"
+
+#, python-brace-format
+#~ msgid "Uploading audio sticker {}..."
+#~ msgstr "オーディオステッカー{}をアップロード中..."

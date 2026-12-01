@@ -135,6 +135,7 @@ class CompFrame(LabelFrame):
         self.gui.vid_size_max_var.set(preset.get("size_max", {}).get("vid"))
         self.gui.img_format_var.set(preset.get("format", {}).get("img"))
         self.gui.vid_format_var.set(preset.get("format", {}).get("vid"))
+        self.gui.aud_format_var.set(preset.get("format", {}).get("aud"))
         self.gui.padding_percent_var.set(preset.get("padding_percent"))
         self.gui.bg_color_var.set(preset.get("bg_color"))
         self.gui.fake_vid_var.set(preset.get("fake_vid"))

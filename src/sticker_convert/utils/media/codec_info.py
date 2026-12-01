@@ -15,7 +15,14 @@ from PIL import Image, UnidentifiedImageError
 from rlottie_python.rlottie_wrapper import LottieAnimation
 
 from sticker_convert.definitions import SVG_DEFAULT_HEIGHT, SVG_DEFAULT_WIDTH, SVG_SAMPLE_FPS
-from sticker_convert.utils.media.format_detect import format_detect
+
+AUDIO_EXT = (
+    ".m4a",
+    ".mp3",
+    ".wav",
+    ".ogg",
+)
+LOTTIE_EXT = (".lottie", ".lot", ".tgs", ".json", ".was")
 
 
 def lcm(a: int, b: int) -> int:
@@ -106,10 +113,13 @@ class CodecInfo:
     def __init__(self, file: Path | bytes, file_ext: str | None = None) -> None:
         self.file_ext: str | None
         if file_ext is None and isinstance(file, Path):
-            self.file_ext = CodecInfo.get_file_ext(file)
+            self.file_ext = file.suffix
         else:
             self.file_ext = file_ext
-        if self.file_ext == ".svg":
+        if self.file_ext in AUDIO_EXT:
+            self.fps, self.frames, self.duration, self.res = 0.0, 0, 0, (0, 0)
+            self.codec = ""
+        elif self.file_ext == ".svg":
             self.fps, self.frames, self.duration, self.res = CodecInfo.get_svg_info(
                 file
             )
@@ -130,7 +140,7 @@ class CodecInfo:
         duration: int
 
         if not file_ext and isinstance(file, Path):
-            file_ext = CodecInfo.get_file_ext(file)
+            file_ext = file.suffix
 
         if file_ext in (".tgs", ".json", ".lottie", ".lot", ".was"):
             fps, frames = CodecInfo._get_file_fps_frames_lottie(file)
@@ -159,7 +169,7 @@ class CodecInfo:
     @staticmethod
     def get_file_fps(file: Path | bytes, file_ext: str | None = None) -> float:
         if not file_ext and isinstance(file, Path):
-            file_ext = CodecInfo.get_file_ext(file)
+            file_ext = file.suffix
 
         if file_ext in (".tgs", ".json", ".was", ".lottie", ".lot"):
             return CodecInfo._get_file_fps_lottie(file)
@@ -188,7 +198,7 @@ class CodecInfo:
     ) -> int:
         # If check_anim is True, return value > 1 means the file is animated
         if not file_ext and isinstance(file, Path):
-            file_ext = CodecInfo.get_file_ext(file)
+            file_ext = file.suffix
 
         if file_ext in (".tgs", ".json", ".lottie", ".lot", ".was"):
             return CodecInfo._get_file_frames_lottie(file)
@@ -216,7 +226,7 @@ class CodecInfo:
 
         # Return duration in miliseconds
         if not file_ext and isinstance(file, Path):
-            file_ext = CodecInfo.get_file_ext(file)
+            file_ext = file.suffix
 
         if file_ext in (".tgs", ".json", ".lottie", ".lot", ".was"):
             fps, frames = CodecInfo._get_file_fps_frames_lottie(file)
@@ -380,7 +390,7 @@ class CodecInfo:
     @staticmethod
     def get_file_codec(file: Path | bytes, file_ext: str | None = None) -> str:
         if not file_ext and isinstance(file, Path):
-            file_ext = CodecInfo.get_file_ext(file)
+            file_ext = file.suffix
 
         file_ref: str | BinaryIO
         if isinstance(file, Path):
@@ -426,7 +436,7 @@ class CodecInfo:
         file: Path | bytes, file_ext: str | None = None
     ) -> tuple[int, int]:
         if not file_ext and isinstance(file, Path):
-            file_ext = CodecInfo.get_file_ext(file)
+            file_ext = file.suffix
 
         if file_ext in (".tgs", ".json", ".lottie"):
             anim = open_lottie(file)
@@ -454,13 +464,6 @@ class CodecInfo:
                 height = stream.height
 
         return width, height
-
-    @staticmethod
-    def get_file_ext(file: Path) -> str:
-        ext = Path(file).suffix.lower()
-        if ext != ".unknown_ext":
-            return ext
-        return format_detect(file)
 
     @staticmethod
     def is_anim(file: Path | bytes) -> bool:

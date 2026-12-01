@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict
 
 from sticker_convert.auth.auth_whatsapp import SWB
 from sticker_convert.definitions import CONFIG_DIR
@@ -41,6 +41,7 @@ class DownloadWhatsapp(DownloadBase):
         logged_in = False
         prompt_showing = False
         count = 0
+        sticker_name_dict: Dict[str, str] = {}
         for r in swb.run(cmds):
             if logged_in is True:
                 if prompt_showing is False:
@@ -83,14 +84,22 @@ class DownloadWhatsapp(DownloadBase):
                     with open(self.out_dir / "author.txt", "w+") as f:
                         f.write(r["publisher"])
 
-                elif r["type"] == "sticker":
-                    out_f_path = (self.out_dir / str(count).zfill(3)).with_suffix(
-                        r["ext"]
-                    )
+                elif r["type"] in ("sticker", "audio"):
+                    out_f_name_orig = str(Path(r["fname"]).stem)
                     out_f_path_orig = self.out_dir / r["fname"]
+
+                    if out_f_name_orig in sticker_name_dict:
+                        out_f_name = sticker_name_dict[out_f_name_orig]
+                    else:
+                        out_f_name = str(count).zfill(3)
+                        sticker_name_dict[out_f_name_orig] = out_f_name
+
+                    out_f_path = (self.out_dir / out_f_name).with_suffix(r["ext"])
                     os.rename(out_f_path_orig, out_f_path)
+
                     self.cb.put(("msg", (I("Downloaded {}").format(r["fname"]),), None))
-                    count += 1
+                    if r["type"] == "sticker":
+                        count += 1
                 else:
                     continue
 

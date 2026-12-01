@@ -144,6 +144,7 @@ class CLI:
             "bg_color",
             "vid_format",
             "img_format",
+            "aud_format",
             "cache_dir",
             "scale_filter",
             "quantize_method",
@@ -394,6 +395,11 @@ class CLI:
                 self.compression_presets[preset]["format"]["vid"]
                 if args.vid_format is None
                 else args.vid_format,
+            ),
+            format_aud=(
+                self.compression_presets[preset]["format"]["aud"]
+                if args.aud_format is None
+                else args.aud_format,
             ),
             fps_min=self.compression_presets[preset]["fps"]["min"]
             if args.fps_min is None

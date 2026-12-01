@@ -69,7 +69,10 @@ class DownloadKakao(DownloadBase):
 
         targets: list[tuple[str, Path]] = []
         targets.append(
-            (self.pack_info["hero"]["imageUrl"], Path(self.out_dir, "cover.unknown_ext"))
+            (
+                self.pack_info["hero"]["imageUrl"],
+                Path(self.out_dir, "cover.unknown_ext"),
+            )
         )
 
         for num, info in enumerate(self.pack_info["contents"]["items"]):

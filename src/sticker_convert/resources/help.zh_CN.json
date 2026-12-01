@@ -52,6 +52,7 @@
         "format": "设定动画和图片档案格式。",
         "vid_format": "设定动画档案格式。",
         "img_format": "设定图片档案格式。",
+        "aud_format": "设定要转换的音频文件格式。\n适用于音频贴纸。\n如果留空，则会复制现有音频文件而不进行处理。",
         "fake_vid": "将图片转换（假扮）成动画。\n下列情况可以应用:\n(1) 动画档案的大小限制大于图片；\n(2) 混合图片和动画于同一表情包。",
         "no_fake_vid": "禁用fake_vid",
         "scale_filter": "设定缩放滤镜。预设为bicubic。可使用值为：\n- nearest = 使用最近像素（适用于像素风影像）\n- box = 与nearest相似，但下采样更好\n- bilinear = 线性插值\n- hamming = 与bilinear相似，但下采样更好\n- bicubic = 三次样条插值\n- lanczos = 高质素的下采样滤镜",

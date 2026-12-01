@@ -14,6 +14,7 @@ from sticker_convert.definitions import RUNTIME_STATE
 from sticker_convert.job_option import CompOption, CredOption, InputOption, OutputOption
 from sticker_convert.utils.callback import CallbackReturn, CbQueueType, ResultsListType, WorkQueueType
 from sticker_convert.utils.files.json_resources_loader import load_resource_json
+from sticker_convert.utils.media.codec_info import AUDIO_EXT
 from sticker_convert.utils.translate import I
 
 if TYPE_CHECKING:
@@ -670,12 +671,11 @@ class Job:
 
         return (
             success,
-            f"Download: {stickers_ok}/{stickers_total} stickers success",
+            I("Download: {}/{} stickers success").format(stickers_ok, stickers_total),
         )
 
     def compress(self) -> tuple[bool, str]:
         from sticker_convert.converter import StickerConvert
-        from sticker_convert.utils.media.codec_info import CodecInfo
 
         if self.opt_comp.no_compress is True:
             self.executor.cb(I("Skipped compression (no_compress is set to True)"))
@@ -707,23 +707,19 @@ class Job:
                     src_f = Path(self.opt_input.dir, i.name)
                     dst_f = Path(self.opt_output.dir, i.name)
                     shutil.copy(src_f, dst_f)
-            return True, "Compress: Skipped (no_compress is set to True)"
-        msg = "Compressing..."
+            return True, I("Compress: Skipped (no_compress is set to True)")
+        msg = I("Compressing...")
 
         input_dir = Path(self.opt_input.dir)
         output_dir = Path(self.opt_output.dir)
 
         in_fs: list[Path] = []
-
-        # .txt: emoji.txt, title.txt
-        # .m4a: line sticker sound effects
         for i in sorted(input_dir.iterdir()):
-            in_f = input_dir / i
-
-            if not in_f.is_file():
+            in_f = i.resolve()
+            if not in_f.is_file() or i.suffix in AUDIO_EXT:
                 continue
             if (
-                CodecInfo.get_file_ext(i) in (".txt", ".m4a")
+                i.suffix == ".txt"
                 or (
                     self.opt_comp.preset != "signal" and Path(i).stem == "cover"
                 )  # Signal cover has same spec as normal sticker
@@ -735,7 +731,7 @@ class Job:
         in_fs_count = len(in_fs)
         if in_fs_count == 0:
             self.executor.cb(I("Skipped compression (No files to compress)"))
-            return True, "Compress: Skipped (No files to compress)"
+            return True, I("Compress: Skipped (No files to compress)")
 
         self.executor.cb(msg)
         self.executor.cb(
@@ -768,11 +764,12 @@ class Job:
 
         msg_append = ""
         if success is False:
-            msg_append = " (Failed: " + ", ".join(fails) + ")"
+            msg_append = " (" + I("Failed") + ": " + ", ".join(fails) + ")"
 
         return (
             success,
-            f"Compress: {stickers_ok}/{stickers_total} stickers success" + msg_append,
+            I("Compress: {}/{} stickers success").format(stickers_ok, stickers_total)
+            + msg_append,
         )
 
     def export(self) -> tuple[bool, str]:

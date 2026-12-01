@@ -172,7 +172,7 @@ class FormatVerify:
         else:
             file_animated = CodecInfo.is_anim(file)
             if isinstance(file, Path):
-                file_ext = CodecInfo.get_file_ext(file)
+                file_ext = file.suffix
             else:
                 file_ext = "." + CodecInfo.get_file_codec(file)
 

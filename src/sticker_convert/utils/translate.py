@@ -96,7 +96,7 @@ def get_translator() -> Callable[[str], str]:
     return trans
 
 
-def I(x: str) -> str:
+def I(x: str) -> str:  # noqa: E743
     return get_translator()(x)
 
 

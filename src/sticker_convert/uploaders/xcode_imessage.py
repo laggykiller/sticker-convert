@@ -218,7 +218,7 @@ class XcodeImessage(UploadBase):
         stickers_lst: list[str] = []
         for i in sorted(self.opt_output.dir.iterdir()):
             if (
-                CodecInfo.get_file_ext(i) == ".png"
+                i.suffix == ".png"
                 and i.stem != "cover"
                 and i.name not in XCODE_IMESSAGE_ICONSET
             ):

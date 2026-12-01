@@ -180,6 +180,7 @@ class GUI(Window):
         self.bg_color_var = StringVar()
         self.img_format_var = StringVar(self)
         self.vid_format_var = StringVar(self)
+        self.aud_format_var = StringVar(self)
         self.fake_vid_var = BooleanVar()
         self.scale_filter_var = StringVar(self)
         self.quantize_method_var = StringVar(self)
@@ -527,6 +528,7 @@ class GUI(Window):
             else None,
             format_img=(self.img_format_var.get(),),
             format_vid=(self.vid_format_var.get(),),
+            format_aud=(self.aud_format_var.get(),),
             fps_min=self.fps_min_var.get() if not self.fps_disable_var.get() else None,
             fps_max=self.fps_max_var.get() if not self.fps_disable_var.get() else None,
             fps_power=self.fps_power_var.get(),

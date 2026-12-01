@@ -6,7 +6,8 @@
         },
         "format": {
             "img": ".webm",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -55,7 +56,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".apng"
+            "vid": ".apng",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -104,7 +106,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".webm"
+            "vid": ".webm",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -153,7 +156,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".webm"
+            "vid": ".webm",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -202,7 +206,8 @@
         },
         "format": {
             "img": ".webp",
-            "vid": ".webp"
+            "vid": ".webp",
+            "aud": ".ogg"
         },
         "fps": {
             "min": 1,
@@ -251,7 +256,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".apng"
+            "vid": ".apng",
+            "aud": ".m4a"
         },
         "fps": {
             "min": 1,
@@ -300,7 +306,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".gif"
+            "vid": ".gif",
+            "aud": ".mp3"
         },
         "fps": {
             "min": 1,
@@ -349,7 +356,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -398,7 +406,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".gif"
+            "vid": ".gif",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -447,7 +456,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ".mp3"
         },
         "fps": {
             "min": 0,
@@ -496,7 +506,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -545,7 +556,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".gif"
+            "vid": ".gif",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -594,7 +606,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -643,7 +656,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -692,7 +706,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -741,7 +756,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".gif"
+            "vid": ".gif",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -790,7 +806,8 @@
         },
         "format": {
             "img": ".png",
-            "vid": ".gif"
+            "vid": ".gif",
+            "aud": ""
         },
         "fps": {
             "min": 1,
@@ -839,7 +856,8 @@
         },
         "format": {
             "img": ".webm",
-            "vid": ".png"
+            "vid": ".png",
+            "aud": ""
         },
         "fps": {
             "min": 1,

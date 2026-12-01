@@ -52,6 +52,7 @@
         "format": "設定動畫和圖片檔案格式。",
         "vid_format": "設定動畫檔案格式。",
         "img_format": "設定圖片檔案格式。",
+        "aud_format": "設定要轉換的音訊檔案格式。 \n適用於音訊貼紙。 \n如果留空，則會複製現有音訊檔案而不進行處理。",
         "fake_vid": "將圖片轉換（假扮）成動畫。\n下列情況可以應用:\n(1) 動畫檔案的大小限制大於圖片；\n(2) 混合圖片和動畫於同一表情包。",
         "no_fake_vid": "禁用fake_vid",
         "scale_filter": "設定縮放濾鏡。預設為bicubic。可使用值為：\n- nearest = 使用最近像素（適用於像素風影像）\n- box = 與nearest相似，但下採樣更好\n- bilinear = 線性插值\n- hamming = 與bilinear相似，但下採樣更好\n- bicubic = 三次樣條插值\n- lanczos = 高質素的下採樣濾鏡",

@@ -14,7 +14,7 @@ from sticker_convert.uploaders.upload_base import UploadBase
 from sticker_convert.utils.callback import CallbackProtocol, CallbackReturn
 from sticker_convert.utils.files.metadata_handler import MetadataHandler
 from sticker_convert.utils.files.sanitize_filename import sanitize_filename
-from sticker_convert.utils.media.codec_info import CodecInfo
+from sticker_convert.utils.media.codec_info import AUDIO_EXT, CodecInfo
 from sticker_convert.utils.media.format_verify import FormatVerify
 from sticker_convert.utils.translate import I
 
@@ -94,7 +94,7 @@ class UploadWhatsapp(UploadBase):
                         i
                         for i in sorted(self.opt_output.dir.iterdir())
                         if Path(self.opt_output.dir, i.name).is_file()
-                        and i.suffix not in (".txt", ".m4a", ".wastickers")
+                        and i.suffix not in (".txt", ".wastickers") + AUDIO_EXT
                     )
                     self.cb.put(I("Creating cover using {}").format(first_image.name))
                     success, _, cover_data, _ = StickerConvert.convert(
@@ -208,6 +208,49 @@ class UploadWhatsapp(UploadBase):
 
             self.cb.put(out_f)
             urls.append(out_f)
+
+        if swb.success:
+            audio_stickers = [
+                i
+                for i in sorted(self.opt_output.dir.iterdir())
+                if (
+                    i.is_file()
+                    and i.with_suffix(".ogg").is_file()
+                    and i.suffix != ".ogg"
+                )
+            ]
+
+            if len(audio_stickers) > 0:
+                msg = I(
+                    "WhatsApp Web cannot send audio sticker inside stickerpack\n"
+                    "Uploading audio sticker as individual stickers"
+                )
+                self.cb.put(("msg", (msg,), None))
+                cmd = [
+                    "send",
+                    "--json",
+                    "--auth-info",
+                    str(CONFIG_DIR / "SWB/auth"),
+                ]
+                for audio_sticker in audio_stickers:
+                    cmd.append("-p")
+                    cmd.append(str(audio_sticker.resolve()))
+
+                self.cb.put(("msg", (msg,), None))
+                for r in swb.run(cmd):
+                    if r is None:
+                        continue
+                    if r["event"] == "send":
+                        self.cb.put(
+                            I(
+                                "Uploaded audio sticker {} to WhatsApp group 'sticker-whatsapp-bridge'"
+                            ).format(r["fpath"])
+                        )
+                    elif r["event"] == "login_success":
+                        self.cb.put(I("Login WhatsApp success"))
+                    elif r["event"] == "error":
+                        self.cb.put(I("Error during upload: {}").format(r["message"]))
+                swb.kill()
 
         return stickers_total, stickers_total, urls
 

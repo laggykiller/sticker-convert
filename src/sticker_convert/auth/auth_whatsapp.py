@@ -44,7 +44,7 @@ class SWB:
         elif (swb_ver is None or swb_ver != latest_tag) and try_download is True:
             self.success, self.msg = self.get_swb(latest_tag, self.swb_bin)
             return
-        self.success = not swb_ver is None
+        self.success = swb_ver is not None
         self.msg = I("Found sticker-whatsapp-bridge at {}").format(self.swb_bin)
 
     def get_swb_latest_tag(self) -> str | None:

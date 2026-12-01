@@ -45,6 +45,7 @@ class CompOption(BaseOption):
 
     format_img: tuple[str, ...] = ()
     format_vid: tuple[str, ...] = ()
+    format_aud: tuple[str, ...] = ()
 
     fps_min: int | None = None
     fps_max: int | None = None

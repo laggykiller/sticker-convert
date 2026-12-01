@@ -17,12 +17,12 @@ from sticker_convert.job_option import CompOption
 from sticker_convert.utils.callback import CallbackProtocol, CallbackReturn
 from sticker_convert.utils.chrome_remotedebug import CRD
 from sticker_convert.utils.files.cache_store import CacheStore
-from sticker_convert.utils.media.codec_info import CodecInfo, rounding
+from sticker_convert.utils.media.codec_info import AUDIO_EXT, LOTTIE_EXT, CodecInfo, rounding
 from sticker_convert.utils.media.ebml_duration_spoof import spoof_duration
 from sticker_convert.utils.media.format_verify import FormatVerify
 from sticker_convert.utils.translate import get_translator
 
-I = get_translator()
+I = get_translator()  # noqa: E741
 
 if TYPE_CHECKING:
     from av.video.frame import VideoFrame
@@ -35,8 +35,6 @@ YUV_RGB_MATRIX = np.array(
         [1.164, 2.112, 0.000],
     ]
 )
-
-LOTTIE_EXT = (".lottie", ".lot", ".tgs", ".json", ".was")
 
 
 def get_step_value(
@@ -140,6 +138,8 @@ class StickerConvert:
             "[{}] Compressed {} -> {} but size {} {} limit {}, recompressing"
         )
         self.MSG_DONE_COMP = I("[S] Successful compression {} -> {} size {} (step {})")
+        self.MSG_DONE_AUDIO_CONVERT = I("[I] Successful audio conversion {} -> {}")
+        self.MSG_DONE_AUDIO_EXTRACT = I("[I] Successful audio extraction {} -> {}")
         self.MSG_FAIL_COMP = I(
             "[F] Failed Compression {} -> {}, "
             "cannot get below limit {} with lowest quality under current settings (Best size: {})"
@@ -165,19 +165,21 @@ class StickerConvert:
         for i in opt_comp.get_format():
             valid_formats.extend(i)
 
-        valid_ext = False
-        self.out_f = Path()
-        if len(valid_formats) == 0 or Path(out_f).suffix in valid_formats:
-            self.out_f = Path(out_f)
-            valid_ext = True
+        if len(opt_comp.format_aud) > 0:
+            self.format_aud = opt_comp.format_aud[0]
+        else:
+            self.format_aud = ""
 
-        if not valid_ext:
+        if self.in_f_path.suffix in AUDIO_EXT:
+            self.out_f = out_f.with_suffix(self.format_aud)
+        elif len(valid_formats) == 0 or out_f.suffix in valid_formats:
+            self.out_f = out_f
+        else:
             if self.codec_info_orig.is_animated or opt_comp.fake_vid:
                 ext = opt_comp.format_vid[0]
             else:
                 ext = opt_comp.format_img[0]
             self.out_f = out_f.with_suffix(ext)
-
         self.out_f_name: str = self.out_f.name
 
         self.cb = cb
@@ -233,6 +235,31 @@ class StickerConvert:
             and self.out_f.suffix in LOTTIE_EXT
         ):
             return self.lot2lot()
+
+        if self.format_aud != "":
+            aud_f_found = False
+            aud_out_f = self.out_f.with_suffix(self.format_aud)
+            for aud_ext in AUDIO_EXT:
+                aud_in_f = self.in_f_path.with_suffix(aud_ext)
+                if aud_in_f.is_file():
+                    self.audio_convert(aud_in_f, aud_out_f)
+                    self.cb.put(
+                        self.MSG_DONE_AUDIO_CONVERT.format(
+                            aud_in_f.name, aud_out_f.name
+                        )
+                    )
+                    aud_f_found = True
+                    break
+
+            if aud_f_found is False and self.codec_info_orig.file_ext in (
+                ".webm",
+                ".mp4",
+                ".mkv",
+            ):
+                self.audio_convert(self.in_f_path, aud_out_f)
+                self.cb.put(
+                    self.MSG_DONE_AUDIO_EXTRACT.format(self.in_f_name, aud_out_f.name)
+                )
 
         self.cb.put(self.MSG_START_COMP.format(self.in_f_name, self.out_f_name))
 
@@ -444,6 +471,62 @@ class StickerConvert:
             self.cb.put(msg)
 
         return True, self.in_f_path, out_f, self.result_size
+
+    def audio_convert(self, in_f: Path, out_f: Path) -> bool:
+        import av
+        from av import AudioResampler, AudioStream
+
+        if out_f.suffix == ".m4a":
+            codec = "aac"
+        elif out_f.suffix == ".ogg":
+            codec = "libopus"
+        elif out_f.suffix == ".wav":
+            codec = "pcm_s16le"
+        else:
+            codec = "mp3"
+
+        with (
+            av.open(in_f, mode="r") as in_container,
+            av.open(out_f, mode="w") as out_container,
+        ):
+            if len(in_container.streams.audio) == 0:
+                return False
+            in_stream = in_container.streams.audio[0]
+
+            rates = av.Codec(codec, "w").audio_rates
+            if rates is not None and len(rates) > 0:
+                rate = max(i for i in rates if i <= in_stream.rate)
+            else:
+                rate = 48000
+            out_stream = cast(
+                AudioStream,
+                out_container.add_stream(  # type: ignore
+                    codec,
+                    rate=rate,
+                    layout=in_stream.layout.name,
+                ),
+            )
+
+            resampler = AudioResampler(
+                format=out_stream.codec_context.format,
+                layout=out_stream.layout,
+                rate=out_stream.rate,
+            )
+
+            for frame in in_container.decode(in_stream):
+                frame.pts = None
+                for resampled_frame in resampler.resample(frame):
+                    for packet in out_stream.encode(resampled_frame):  # type: ignore
+                        out_container.mux(packet)  # type: ignore
+
+            for resampled_frame in resampler.resample(None):
+                for packet in out_stream.encode(resampled_frame):  # type: ignore
+                    out_container.mux(packet)  # type: ignore
+
+            for packet in out_stream.encode(None):  # type: ignore
+                out_container.mux(packet)  # type: ignore
+
+        return True
 
     def lot2lot(self) -> tuple[bool, Path, None | bytes | Path, int]:
         out_f: None | bytes | Path

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from sticker_convert.utils.files.json_resources_loader import load_resource_json
-from sticker_convert.utils.media.codec_info import CodecInfo
+from sticker_convert.utils.media.codec_info import AUDIO_EXT, CodecInfo
 
 RELATED_EXTENSIONS = (
     ".png",
@@ -23,10 +23,8 @@ RELATED_EXTENSIONS = (
     ".webm",
     ".webp",
     ".avi",
-    ".m4a",
-    ".mp3",
     ".wastickers",
-)
+) + AUDIO_EXT
 RELATED_NAME = (
     "title.txt",
     "author.txt",
@@ -40,14 +38,13 @@ RELATED_NAME = (
 BLACKLIST_PREFIX = ("cover", "misskey_meta")
 BLACKLIST_SUFFIX = (
     ".txt",
-    ".m4a",
     ".wastickers",
     ".zip",
     ".tar",
     ".gz",
     ".DS_Store",
     "._.DS_Store",
-)
+) + AUDIO_EXT
 
 XCODE_IMESSAGE_ICONSET = {
     "App-Store-1024x1024pt.png": (1024, 1024),
@@ -97,7 +94,7 @@ class MetadataHandler:
         stickers_present = [
             i
             for i in sorted(directory.iterdir())
-            if Path(directory, i.name).is_file()
+            if i.is_file()
             and not i.name.startswith(BLACKLIST_PREFIX)
             and i.suffix not in BLACKLIST_SUFFIX
             and i.name not in XCODE_IMESSAGE_ICONSET
@@ -110,7 +107,7 @@ class MetadataHandler:
         stickers_present = sorted(directory.iterdir())
         for i in stickers_present:
             if Path(i).stem == "cover":
-                return Path(directory, i.name)
+                return i.resolve()
 
         return None
 
@@ -208,9 +205,9 @@ class MetadataHandler:
 
         emoji_dict_new = {}
         for file in sorted(directory.iterdir()):
-            if not Path(directory, file).is_file() and CodecInfo.get_file_ext(file) in (
-                ".txt",
-                ".m4a",
+            if (
+                not Path(directory, file).is_file()
+                and file.suffix in (".txt",) + AUDIO_EXT
             ):
                 continue
             file_name = Path(file).stem
