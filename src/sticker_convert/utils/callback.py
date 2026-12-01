@@ -135,7 +135,7 @@ class CallbackCli(CallbackProtocol):
 
         if self.progress_bar:
             if update_bar:
-                self.progress_bar.update(update_bar)
+                self.progress_bar.update(update_bar)  # type: ignore
             elif set_progress_mode in ("indeterminate", "clear"):
                 self.progress_bar.close()
                 self.progress_bar = None

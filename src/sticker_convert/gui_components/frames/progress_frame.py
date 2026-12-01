@@ -137,7 +137,7 @@ class ProgressFrame(LabelFrame):
                 self.progress_bar["value"] = 0
 
             if bar_updates and self.progress_bar_cli:
-                self.progress_bar_cli.update(bar_updates)
+                self.progress_bar_cli.update(bar_updates)  # type: ignore
                 self.progress_bar["value"] += (
                     100 / self.progress_bar_steps * bar_updates
                 )
