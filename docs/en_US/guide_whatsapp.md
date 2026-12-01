@@ -40,3 +40,8 @@
 2. Transfer the .wastickers file into your phone
 3. Share the file to Sticker Maker app
 4. Inside Sticker Maker app, you can then import the stickers into WhatsApp
+
+# Note on audio stickers
+- sticker-convert will use audio file with same base name as audio for the sticker file (e.g. 000.webp will use 000.ogg as sound file).
+- Supported audio file formats are m4a, mp3, ogg, wav (All will be converted to ogg)
+- At this moment, official WhatsApp Web cannot send audio sticker inside sticker pack (Will be converted to ordinary sticker without sound; Note that WhatsApp mobile version does not have this problem), so until WhatsApp add audio files into stickerpack zip in web version, **it is not possible to receive/send stickerpack containing sound stickers**. This is temporarily mitigated by uploading audio sticker as individual stickers.
