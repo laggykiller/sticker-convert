@@ -53,6 +53,21 @@ def nuitka(python_bin: str, arch: str | None = None) -> None:
     else:
         cmd_list.append("--linux-icon=src/sticker_convert/resources/appicon.png")
 
+    # Temporary fix for missing `av._cyutil` in PyAV >= 19
+    # No long required if https://github.com/Nuitka/Nuitka/pull/4205 merged
+    av_version = subprocess.run(
+        [
+            python_bin,
+            "-c",
+            "from importlib.metadata import version; print(version('av'))",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    if int(av_version.split(".")[0]) >= 19:
+        cmd_list.append("--include-module=av._cyutil")
+
     cmd_list.append("src/sticker-convert.py")
     subprocess.run(cmd_list, check=True)
 
