@@ -514,7 +514,9 @@ class CLI:
             else creds.get("telegram", {}).get("userid"),
             telethon_api_id=creds.get("telethon", {}).get("api_id"),
             telethon_api_hash=creds.get("telethon", {}).get("api_hash"),
-            whatsapp_phone_number=creds.get("whatsapp", {}).get("phone_number"),
+            whatsapp_phone_number=args.whatsapp_phone_number
+            if args.whatsapp_phone_number
+            else creds.get("whatsapp", {}).get("phone_number"),
             line_cookies=args.line_cookies
             if args.line_cookies
             else creds.get("line", {}).get("cookies"),
