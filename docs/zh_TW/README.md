@@ -47,7 +47,7 @@
 | [Telegram](/docs/zh_TW/guide_telegram.md) | ✅ (需要`token`或telethon)       | ✅ (需要`token`&`user_id`或telethon或手動上傳) |
 | [WhatsApp](/docs/zh_TW/guide_whatsapp.md) | ✅ (需要登入)                    | ✅ (需要登入或以Sticker Maker上傳)             |
 | [Line](/docs/zh_TW/guide_line.md)         | ✅                               | 🚫 (需要人工審核)                             |
-| [Kakao](/docs/zh_TW/guide_kakao.md)       | ✅ (需要'auth_token'下載動態貼圖) | 🚫 (需要人工審核)                             |
+| [Kakao](/docs/zh_TW/guide_kakao.md)       | ✅                              | 🚫 (需要人工審核)                             |
 | [Band](/docs/zh_TW/guide_band.md)         | ✅                              | 🚫 (需要人工審核)                             |
 | [OGQ](/docs/zh_TW/guide_ogq.md)           | ✅                              | 🚫 (需要人工審核)                             |
 | [Viber](/docs/zh_TW/guide_viber.md)       | ✅                              | ✅ (需要`viber_auth`)                        |

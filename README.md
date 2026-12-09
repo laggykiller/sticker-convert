@@ -47,7 +47,7 @@
 | [Telegram](/docs/en_US/guide_telegram.md)    | ✅ (Require `token` or telethon)    | ✅ (Require `token` & `user_id` or telethon or manually) |
 | [WhatsApp](/docs/en_US/guide_whatsapp.md)    | ✅ (Require sign in)                | ✅ (Require login or import by Sticker Maker)            |
 | [Line](/docs/en_US/guide_line.md)            | ✅                                  | 🚫 (Need to submit for manual approval)                  |
-| [Kakao](/docs/en_US/guide_kakao.md)          | ✅ (Need 'auth_token' for animated) | 🚫 (Need to submit for manual approval)                  |
+| [Kakao](/docs/en_US/guide_kakao.md)          | ✅                                  | 🚫 (Need to submit for manual approval)                  |
 | [Band](/docs/en_US/guide_band.md)            | ✅                                  | 🚫 (Need to submit for manual approval)                  |
 | [OGQ](/docs/en_US/guide_ogq.md)              | ✅                                  | 🚫 (Need to submit for manual approval)                  |
 | [Viber](/docs/en_US/guide_viber.md)          | ✅                                  | ✅ (Require `viber_auth`)                                |

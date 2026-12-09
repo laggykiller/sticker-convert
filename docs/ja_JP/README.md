@@ -47,7 +47,7 @@
 | [Telegram](/docs/ja_JP/guide_telegram.md)    | ✅ (`token`又はtelethonが必要)       | ✅ (`token`と`user_id`又はtelethonが必要；又は自分で)  |
 | [WhatsApp](/docs/ja_JP/guide_whatsapp.md)    | ✅ (ログインが必要)                  | ⭕ (ログインが必要、またはSticker Makerでインポート)    |
 | [Line](/docs/ja_JP/guide_line.md)            | ✅                                  | 🚫 (人工審査が必要)                                   |
-| [Kakao](/docs/ja_JP/guide_kakao.md)          | ✅ (動画スタンプは'auth_token'が必要) | 🚫 (人工審査が必要)                                   |
+| [Kakao](/docs/ja_JP/guide_kakao.md)          | ✅                                  | 🚫 (人工審査が必要)                                   |
 | [Band](/docs/ja_JP/guide_band.md)            | ✅                                  | 🚫 (人工審査が必要)                                   |
 | [OGQ](/docs/ja_JP/guide_ogq.md)              | ✅                                  | 🚫 (人工審査が必要)                                   |
 | [Viber](/docs/ja_JP/guide_viber.md)          | ✅                                  | ✅ (`viber_auth`が必要)                              |
