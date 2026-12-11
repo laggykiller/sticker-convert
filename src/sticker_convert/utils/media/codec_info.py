@@ -21,6 +21,7 @@ AUDIO_EXT = (
     ".mp3",
     ".wav",
     ".ogg",
+    ".opus"
 )
 LOTTIE_EXT = (".lottie", ".lot", ".tgs", ".json", ".was")
 

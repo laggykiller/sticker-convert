@@ -103,7 +103,7 @@ class SWB:
         os.chmod(dest, os.stat(dest).st_mode | stat.S_IXUSR)
         return True, I("Downloaded sticker-whatsapp-bridge {}").format(fname)
 
-    def run(self, cmd: list[str]) -> Generator[dict[str, str] | None, None, int]:
+    def run(self, cmd: list[str]) -> Generator[dict[str, Any] | None, None, int]:
         cmds = [str(self.swb_bin)]
         cmds.extend(cmd)
         self.process = subprocess.Popen(

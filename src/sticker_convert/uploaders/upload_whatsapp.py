@@ -174,6 +174,14 @@ class UploadWhatsapp(UploadBase):
 
                     zipf.writestr(f"{src.stem}{ext}", image_data)
 
+                    for ext in (".ogg", ".opus"):
+                        audio_src = src.with_suffix(ext)
+                        if audio_src.exists():
+                            with open(audio_src, "rb") as f:
+                                audio_data = f.read()
+                            zipf.writestr(audio_src.name, audio_data)
+                            break
+
             if swb.success:
                 msg = I("Uploading {}...").format(out_f)
                 self.cb.put(("msg", (msg,), None))

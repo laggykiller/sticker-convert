@@ -478,15 +478,24 @@ class StickerConvert:
 
         if out_f.suffix == ".m4a":
             codec = "aac"
-        elif out_f.suffix == ".ogg":
+        elif out_f.suffix in (".ogg", ".opus"):
             codec = "libopus"
         elif out_f.suffix == ".wav":
             codec = "pcm_s16le"
         else:
             codec = "mp3"
 
+        if self.opt_comp.preset == "whatsapp":
+            options = {"avoid_negative_ts": "make_zero"}
+            layout = "mono"
+        else:
+            options = None
+            layout = None
+
         with av.open(in_f, mode="r") as in_container, av.open(
-            out_f, mode="w"
+            out_f,
+            mode="w",
+            options=options,
         ) as out_container:
             if len(in_container.streams.audio) == 0:
                 return False
@@ -502,13 +511,13 @@ class StickerConvert:
                 out_container.add_stream(  # type: ignore
                     codec,
                     rate=rate,
-                    layout=in_stream.layout.name,
+                    layout=layout,
                 ),
             )
 
             resampler = AudioResampler(
                 format=out_stream.codec_context.format,
-                layout=out_stream.layout,
+                layout=layout,
                 rate=out_stream.rate,
             )
 

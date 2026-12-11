@@ -55,16 +55,21 @@ class DownloadWhatsapp(DownloadBase):
                 if r["type"] == "pack":
                     zip_path = self.out_dir / r["fname"]
                     with zipfile.ZipFile(zip_path, "r") as zip_f:
-                        for i in zip_f.namelist():
-                            if i[:2].isnumeric():
-                                out_f_stem = str(count).zfill(3)
-                                count += 1
-                            else:
-                                out_f_stem = "cover"
-                            ext = Path(i).suffix
-                            info = zip_f.getinfo(i)
-                            info.filename = out_f_stem + ext
-                            zip_f.extract(i, path=self.out_dir)
+                        info = zip_f.getinfo(r["metadata"]["trayIconFileName"])
+                        info.filename = "cover" + Path(r["metadata"]["trayIconFileName"]).suffix
+                        zip_f.extract(info, path=self.out_dir)
+                        self.cb.put(
+                            (
+                                "msg",
+                                (I("Downloaded {}").format(info.filename),),
+                                None,
+                            )
+                        )
+
+                        for i in r["metadata"]["stickers"]:
+                            info = zip_f.getinfo(i["fileName"])
+                            info.filename = str(count).zfill(3) + Path(i["fileName"]).suffix
+                            zip_f.extract(info, path=self.out_dir)
                             self.cb.put(
                                 (
                                     "msg",
@@ -72,17 +77,35 @@ class DownloadWhatsapp(DownloadBase):
                                     None,
                                 )
                             )
+
+                            audio_f = i.get("audio", {}).get("fileName")
+                            if audio_f:
+                                info = zip_f.getinfo(audio_f)
+                                info.filename = str(count).zfill(3) + Path(audio_f).suffix
+                                zip_f.extract(info, path=self.out_dir)
+                                self.cb.put(
+                                    (
+                                        "msg",
+                                        (I("Downloaded {}").format(info.filename),),
+                                        None,
+                                    )
+                                )
+                            count += 1
                     os.remove(zip_path)
 
                     if (self.out_dir / "title.txt").exists():
                         self.cb.put("Warning: Overwriting title.txt")
-                    with open(self.out_dir / "title.txt", "w+") as f:
-                        f.write(r["name"])
+                    pack_name = r["metadata"]["name"]
+                    if pack_name:
+                        with open(self.out_dir / "title.txt", "w+") as f:
+                            f.write(pack_name)
 
                     if (self.out_dir / "author.txt").exists():
                         self.cb.put("Warning: Overwriting author.txt")
-                    with open(self.out_dir / "author.txt", "w+") as f:
-                        f.write(r["publisher"])
+                    pack_publisher = r["metadata"]["publisher"]
+                    if pack_publisher:
+                        with open(self.out_dir / "author.txt", "w+") as f:
+                            f.write(pack_publisher)
 
                 elif r["type"] in ("sticker", "audio"):
                     out_f_name_orig = str(Path(r["fname"]).stem)
