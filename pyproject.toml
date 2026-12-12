@@ -78,6 +78,11 @@ strict = ["*"]
 python_version = "3.8"
 files = ["src", "scripts", "tests", "compile.py"]
 
+[[tool.mypy.overrides]]
+module = ["pytest", "_pytest.*"]
+ignore_errors = true
+follow_imports = "skip"
+
 [tool.isort]
 line_length = 200
 extend_skip = ["msicreator"]
