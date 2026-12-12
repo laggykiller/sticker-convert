@@ -56,7 +56,9 @@ class DownloadWhatsapp(DownloadBase):
                     zip_path = self.out_dir / r["fname"]
                     with zipfile.ZipFile(zip_path, "r") as zip_f:
                         info = zip_f.getinfo(r["metadata"]["trayIconFileName"])
-                        info.filename = "cover" + Path(r["metadata"]["trayIconFileName"]).suffix
+                        info.filename = (
+                            "cover" + Path(r["metadata"]["trayIconFileName"]).suffix
+                        )
                         zip_f.extract(info, path=self.out_dir)
                         self.cb.put(
                             (
@@ -68,7 +70,9 @@ class DownloadWhatsapp(DownloadBase):
 
                         for i in r["metadata"]["stickers"]:
                             info = zip_f.getinfo(i["fileName"])
-                            info.filename = str(count).zfill(3) + Path(i["fileName"]).suffix
+                            info.filename = (
+                                str(count).zfill(3) + Path(i["fileName"]).suffix
+                            )
                             zip_f.extract(info, path=self.out_dir)
                             self.cb.put(
                                 (
@@ -81,7 +85,9 @@ class DownloadWhatsapp(DownloadBase):
                             audio_f = i.get("audio", {}).get("fileName")
                             if audio_f:
                                 info = zip_f.getinfo(audio_f)
-                                info.filename = str(count).zfill(3) + Path(audio_f).suffix
+                                info.filename = (
+                                    str(count).zfill(3) + Path(audio_f).suffix
+                                )
                                 zip_f.extract(info, path=self.out_dir)
                                 self.cb.put(
                                     (

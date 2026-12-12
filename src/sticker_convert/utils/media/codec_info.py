@@ -16,13 +16,7 @@ from rlottie_python.rlottie_wrapper import LottieAnimation
 
 from sticker_convert.definitions import SVG_DEFAULT_HEIGHT, SVG_DEFAULT_WIDTH, SVG_SAMPLE_FPS
 
-AUDIO_EXT = (
-    ".m4a",
-    ".mp3",
-    ".wav",
-    ".ogg",
-    ".opus"
-)
+AUDIO_EXT = (".m4a", ".mp3", ".wav", ".ogg", ".opus")
 LOTTIE_EXT = (".lottie", ".lot", ".tgs", ".json", ".was")
 
 
@@ -461,8 +455,8 @@ class CodecInfo:
 
             with av.open(file_ref) as container:
                 stream = container.streams.video[0]
-                width = stream.width
-                height = stream.height
+                width = stream.codec_context.width
+                height = stream.codec_context.height
 
         return width, height
 

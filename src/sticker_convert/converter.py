@@ -503,7 +503,7 @@ class StickerConvert:
 
             rates = av.Codec(codec, "w").audio_rates
             if rates is not None and len(rates) > 0:
-                rate = max(i for i in rates if i <= in_stream.rate)
+                rate = max(i for i in rates if i <= in_stream.codec_context.rate)
             else:
                 rate = 48000
             out_stream = cast(
@@ -518,7 +518,7 @@ class StickerConvert:
             resampler = AudioResampler(
                 format=out_stream.codec_context.format,
                 layout=layout,
-                rate=out_stream.rate,
+                rate=out_stream.codec_context.rate,
             )
 
             for frame in in_container.decode(in_stream):
@@ -1050,9 +1050,9 @@ class StickerConvert:
             out_stream = output.add_stream(codec, rate=self.fps, options=options_stream)  # type: ignore
             out_stream = cast(VideoStream, out_stream)  # type: ignore
             assert isinstance(self.res_w, int) and isinstance(self.res_h, int)
-            out_stream.width = self.res_w
-            out_stream.height = self.res_h
-            out_stream.pix_fmt = pixel_format
+            out_stream.codec_context.width = self.res_w
+            out_stream.codec_context.height = self.res_h
+            out_stream.codec_context.pix_fmt = pixel_format
 
             for frame in self.frames_processed:
                 av_frame = av.VideoFrame.from_ndarray(frame, format="rgba")
