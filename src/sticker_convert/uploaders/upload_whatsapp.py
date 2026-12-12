@@ -223,8 +223,8 @@ class UploadWhatsapp(UploadBase):
                 for i in sorted(self.opt_output.dir.iterdir())
                 if (
                     i.is_file()
-                    and i.with_suffix(".ogg").is_file()
-                    and i.suffix != ".ogg"
+                    and (i.with_suffix(".opus").is_file() or i.with_suffix(".ogg").is_file())
+                    and i.suffix not in (".opus", ".ogg")
                 )
             ]
 
