@@ -2,9 +2,13 @@
 from __future__ import annotations
 
 import copy
+import json
+import secrets
 import zipfile
 from pathlib import Path
 from typing import Any
+
+import piexif  # type: ignore
 
 from sticker_convert.auth.auth_whatsapp import SWB
 from sticker_convert.converter import StickerConvert
@@ -12,11 +16,54 @@ from sticker_convert.definitions import CONFIG_DIR
 from sticker_convert.job_option import CompOption, CredOption, OutputOption
 from sticker_convert.uploaders.upload_base import UploadBase
 from sticker_convert.utils.callback import CallbackProtocol, CallbackReturn
+from sticker_convert.utils.emoji import extract_emojis
 from sticker_convert.utils.files.metadata_handler import MetadataHandler
 from sticker_convert.utils.files.sanitize_filename import sanitize_filename
 from sticker_convert.utils.media.codec_info import AUDIO_EXT, CodecInfo
 from sticker_convert.utils.media.format_verify import FormatVerify
 from sticker_convert.utils.translate import I
+
+WHATSAPP_TAG = 0x5741
+piexif.TAGS["0th"][WHATSAPP_TAG] = {  # type: ignore
+    "name": "WhatsAppStickerMetadata",
+    "type": piexif.TYPES.Undefined,
+}
+
+
+def insert_exif(im: Path, pack_id: str, name: str, publisher: str, emojis: list[str]):
+    if im.suffix == ".webp":
+        metadata_dict = {
+            "sticker-pack-id": pack_id,
+            "sticker-pack-name": name,
+            "sticker-pack-publisher": publisher,
+            "emojis": emojis,
+        }
+        metadata = json.dumps(metadata_dict, ensure_ascii=False).encode("utf-8")
+        exif_dict: dict[str, dict[int, bytes] | None]
+        try:
+            exif_dict = piexif.load(im)  # type: ignore
+        except (ValueError, piexif.InvalidImageDataError):
+            exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
+        ifd0_section = exif_dict["0th"]
+        if ifd0_section is None:
+            ifd0_section = {}
+            exif_dict["0th"] = ifd0_section
+        ifd0_section[WHATSAPP_TAG] = metadata
+        exif_bytes = piexif.dump(exif_dict)  # type: ignore
+        piexif.insert(exif_bytes, str(im))  # type: ignore
+    elif im.suffix == ".png":
+        from PIL import Image
+        from PIL.PngImagePlugin import PngInfo
+
+        exif = PngInfo()
+        exif.add_text("sticker-pack-id", pack_id)  # type: ignore
+        exif.add_text("sticker-pack-name", name)  # type: ignore
+        exif.add_text("sticker-pack-publisher", publisher)  # type: ignore
+        exif.add_text("emojis", json.dumps(emojis, ensure_ascii=False))  # type: ignore
+
+        img = Image.open(im)
+        img.load()  # To allow overwriting in place
+        img.save(im, pnginfo=exif)
 
 
 class UploadWhatsapp(UploadBase):
@@ -52,7 +99,7 @@ class UploadWhatsapp(UploadBase):
 
     def upload_whatsapp(self) -> tuple[int, int, list[str]]:
         urls: list[str] = []
-        title, author, _ = MetadataHandler.get_metadata(
+        title, author, emoji_dict = MetadataHandler.get_metadata(
             self.opt_output.dir,
             title=self.opt_output.title,
             author=self.opt_output.author,
@@ -69,6 +116,7 @@ class UploadWhatsapp(UploadBase):
             file_per_pack=30,
             separate_image_anim=not self.opt_comp.fake_vid,
         )
+        pack_ids: dict[str, str] = {}
 
         swb = SWB()
         stickers_ok = 0
@@ -78,6 +126,8 @@ class UploadWhatsapp(UploadBase):
             out_f = Path(
                 self.opt_output.dir, sanitize_filename(pack_title + ".wastickers")
             ).as_posix()
+            pack_id = secrets.token_hex(32).upper()
+            pack_ids[out_f] = pack_id
 
             MetadataHandler.set_metadata(
                 self.opt_output.dir, author=author, title=title, newline=True
@@ -139,6 +189,12 @@ class UploadWhatsapp(UploadBase):
                 zipf.write(Path(self.opt_output.dir, "title.txt"), "title.txt")
 
                 for src in stickers:
+                    if emoji_dict:
+                        emojis = extract_emojis(emoji_dict.get(src.name, ""))
+                    else:
+                        emojis = []
+                    insert_exif(src, pack_id, title, author, emojis)
+
                     self.cb.put(
                         I("Verifying {} for compressing into .wastickers").format(src)
                     )
@@ -189,12 +245,34 @@ class UploadWhatsapp(UploadBase):
         if swb.success is False:
             self.cb.put(I("Note: WhatsApp not setup yet for uploading"))
         else:
+
+            def wsb_upload(cmd: list[str]):
+                msg = I("Uploading...")
+                self.cb.put(("msg", (msg,), None))
+                for r in swb.run(cmd):
+                    if r is None:
+                        continue
+                    if r["event"] == "send":
+                        self.cb.put(
+                            I(
+                                "Uploaded {} to WhatsApp group 'sticker-whatsapp-bridge'"
+                            ).format(r["fpath"])
+                        )
+                    elif r["event"] == "login_success":
+                        self.cb.put(I("Login WhatsApp success"))
+                    elif r["event"] == "error":
+                        self.cb.put(I("Error during upload: {}").format(r["message"]))
+                swb.kill()
+
             audio_stickers = [
                 i
                 for i in sorted(self.opt_output.dir.iterdir())
                 if (
                     i.is_file()
-                    and (i.with_suffix(".opus").is_file() or i.with_suffix(".ogg").is_file())
+                    and (
+                        i.with_suffix(".opus").is_file()
+                        or i.with_suffix(".ogg").is_file()
+                    )
                     and i.suffix not in (".opus", ".ogg")
                 )
             ]
@@ -206,35 +284,25 @@ class UploadWhatsapp(UploadBase):
                 )
                 self.cb.put(("msg", (msg,), None))
 
-            cmd = [
+            cmd_base = [
                 "send",
                 "--json",
                 "--auth-info",
                 str(CONFIG_DIR / "SWB/auth"),
             ]
             for out_f in urls:
+                cmd = copy.deepcopy(cmd_base)
                 cmd.append("-p")
                 cmd.append(out_f)
-            for audio_sticker in audio_stickers:
-                cmd.append("-p")
-                cmd.append(str(audio_sticker.resolve()))
-
-            msg = I("Uploading...")
-            self.cb.put(("msg", (msg,), None))
-            for r in swb.run(cmd):
-                if r is None:
-                    continue
-                if r["event"] == "send":
-                    self.cb.put(
-                        I(
-                            "Uploaded {} to WhatsApp group 'sticker-whatsapp-bridge'"
-                        ).format(r["fpath"])
-                    )
-                elif r["event"] == "login_success":
-                    self.cb.put(I("Login WhatsApp success"))
-                elif r["event"] == "error":
-                    self.cb.put(I("Error during upload: {}").format(r["message"]))
-            swb.kill()
+                cmd.append("--pack-id")
+                cmd.append(pack_ids[out_f])
+                wsb_upload(cmd)
+            if len(audio_stickers) > 0:
+                cmd = copy.deepcopy(cmd_base)
+                for audio_sticker in audio_stickers:
+                    cmd.append("-p")
+                    cmd.append(str(audio_sticker.resolve()))
+                wsb_upload(cmd)
 
         return stickers_total, stickers_total, urls
 
