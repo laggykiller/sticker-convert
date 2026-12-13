@@ -182,42 +182,13 @@ class UploadWhatsapp(UploadBase):
                             zipf.writestr(audio_src.name, audio_data)
                             break
 
-            if swb.success:
-                msg = I("Uploading {}...").format(out_f)
-                self.cb.put(("msg", (msg,), None))
-                for r in swb.run(
-                    [
-                        "send",
-                        "--json",
-                        "-p",
-                        out_f,
-                        "--auth-info",
-                        str(CONFIG_DIR / "SWB/auth"),
-                    ]
-                ):
-                    if r is None:
-                        continue
-                    if r["event"] == "send":
-                        self.cb.put(
-                            I(
-                                "Uploaded {} to WhatsApp group 'sticker-whatsapp-bridge'"
-                            ).format(out_f)
-                        )
-                        stickers_ok += len(stickers)
-                    elif r["event"] == "login_success":
-                        self.cb.put(I("Login WhatsApp success"))
-                    elif r["event"] == "error":
-                        self.cb.put(
-                            I("Failed to upload {}: {}").format(out_f, r["message"])
-                        )
-                swb.kill()
-            else:
-                self.cb.put(I("Note: WhatsApp not setup yet for uploading"))
-
             self.cb.put(out_f)
             urls.append(out_f)
+            stickers_ok += len(stickers)
 
-        if swb.success:
+        if swb.success is False:
+            self.cb.put(I("Note: WhatsApp not setup yet for uploading"))
+        else:
             audio_stickers = [
                 i
                 for i in sorted(self.opt_output.dir.iterdir())
@@ -234,31 +205,36 @@ class UploadWhatsapp(UploadBase):
                     "Uploading audio sticker as individual stickers"
                 )
                 self.cb.put(("msg", (msg,), None))
-                cmd = [
-                    "send",
-                    "--json",
-                    "--auth-info",
-                    str(CONFIG_DIR / "SWB/auth"),
-                ]
-                for audio_sticker in audio_stickers:
-                    cmd.append("-p")
-                    cmd.append(str(audio_sticker.resolve()))
 
-                self.cb.put(("msg", (msg,), None))
-                for r in swb.run(cmd):
-                    if r is None:
-                        continue
-                    if r["event"] == "send":
-                        self.cb.put(
-                            I(
-                                "Uploaded audio sticker {} to WhatsApp group 'sticker-whatsapp-bridge'"
-                            ).format(r["fpath"])
-                        )
-                    elif r["event"] == "login_success":
-                        self.cb.put(I("Login WhatsApp success"))
-                    elif r["event"] == "error":
-                        self.cb.put(I("Error during upload: {}").format(r["message"]))
-                swb.kill()
+            cmd = [
+                "send",
+                "--json",
+                "--auth-info",
+                str(CONFIG_DIR / "SWB/auth"),
+            ]
+            for out_f in urls:
+                cmd.append("-p")
+                cmd.append(out_f)
+            for audio_sticker in audio_stickers:
+                cmd.append("-p")
+                cmd.append(str(audio_sticker.resolve()))
+
+            msg = I("Uploading...")
+            self.cb.put(("msg", (msg,), None))
+            for r in swb.run(cmd):
+                if r is None:
+                    continue
+                if r["event"] == "send":
+                    self.cb.put(
+                        I(
+                            "Uploaded {} to WhatsApp group 'sticker-whatsapp-bridge'"
+                        ).format(r["fpath"])
+                    )
+                elif r["event"] == "login_success":
+                    self.cb.put(I("Login WhatsApp success"))
+                elif r["event"] == "error":
+                    self.cb.put(I("Error during upload: {}").format(r["message"]))
+            swb.kill()
 
         return stickers_total, stickers_total, urls
 
