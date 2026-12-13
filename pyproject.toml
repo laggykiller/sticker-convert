@@ -90,3 +90,4 @@ extend_skip = ["msicreator"]
 [tool.ruff]
 exclude = ["msicreator"]
 lint.ignore = ["I001"]
+target-version = "py38"
