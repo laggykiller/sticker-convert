@@ -41,7 +41,7 @@ def insert_exif(im: Path, pack_id: str, name: str, publisher: str, emojis: list[
         metadata = json.dumps(metadata_dict, ensure_ascii=False).encode("utf-8")
         exif_dict: dict[str, dict[int, bytes] | None]
         try:
-            exif_dict = piexif.load(im)  # type: ignore
+            exif_dict = piexif.load(str(im))  # type: ignore
         except (ValueError, piexif.InvalidImageDataError):
             exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
         ifd0_section = exif_dict["0th"]
