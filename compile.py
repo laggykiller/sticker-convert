@@ -52,6 +52,9 @@ def nuitka(python_bin: str, arch: str | None = None) -> None:
         cmd_list.append(f"--macos-app-version={__version__}")
     else:
         cmd_list.append("--linux-icon=src/sticker_convert/resources/appicon.png")
+        if os.environ.get("AUDITWHEEL_POLICY") is not None:
+            cmd_list.append("--tcl-library-dir=/usr/local/lib/tcl8.6")
+            cmd_list.append("--tk-library-dir=/usr/local/lib/tk8.6")
 
     cmd_list.append("src/sticker-convert.py")
     subprocess.run(cmd_list, check=True)

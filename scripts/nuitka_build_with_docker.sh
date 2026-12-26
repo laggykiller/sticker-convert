@@ -12,10 +12,6 @@ docker run \
     --platform linux/$1 \
     quay.io/pypa/manylinux2014_$1 \
     /bin/bash -c 'scl enable devtoolset-10 "
-    curl -L http://prdownloads.sourceforge.net/tcl/tcl8.6.17-src.tar.gz | tar -C /opt -xz &&
-    cd /opt/tcl8.6.17/unix && ./configure --prefix=/usr && make && make install &&
-    curl -L http://prdownloads.sourceforge.net/tcl/tk8.6.17-src.tar.gz | tar -C /opt -xz &&
-    cd /opt/tk8.6.17/unix && ./configure --prefix=/usr && make && make install &&
     cd /opt/_internal &&
     tar xf static-libs-for-embedding-only.tar.xz &&
     cd /sticker-convert &&
